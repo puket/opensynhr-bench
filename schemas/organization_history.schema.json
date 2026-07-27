@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "organization_history",
+  "type": "object",
+  "properties": {
+    "employment_episode_id": {
+      "type": "string"
+    },
+    "effective_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "department_code": {
+      "type": "string"
+    },
+    "production_line": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "job_level": {
+      "type": "string"
+    },
+    "salary_band": {
+      "type": "string"
+    },
+    "shift_code": {
+      "type": "string"
+    },
+    "supervisor_cluster": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employment_episode_id",
+    "effective_start",
+    "recorded_at",
+    "department_code",
+    "job_level",
+    "salary_band",
+    "shift_code"
+  ],
+  "additionalProperties": true
+}

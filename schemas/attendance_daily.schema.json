@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "attendance_daily",
+  "type": "object",
+  "properties": {
+    "employment_episode_id": {
+      "type": "string"
+    },
+    "work_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "scheduled_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "actual_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "overtime_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "late_minutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "early_leave_minutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "absence_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shift_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employment_episode_id",
+    "work_date",
+    "scheduled_hours",
+    "actual_hours",
+    "overtime_hours",
+    "shift_code"
+  ],
+  "additionalProperties": true
+}

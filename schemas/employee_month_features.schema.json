@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "employee_month_features",
+  "type": "object",
+  "properties": {
+    "employment_episode_id": {
+      "type": "string"
+    },
+    "reference_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "tenure_months": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "overtime_hours_1m": {
+      "type": "number"
+    },
+    "overtime_hours_3m": {
+      "type": "number"
+    },
+    "overtime_hours_6m": {
+      "type": "number"
+    },
+    "absence_days_1m": {
+      "type": "number"
+    },
+    "absence_days_3m": {
+      "type": "number"
+    },
+    "absence_days_6m": {
+      "type": "number"
+    },
+    "shift_rotation_3m": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_followup_90d": {
+      "type": "boolean"
+    },
+    "competing_event_90d": {
+      "type": "boolean"
+    },
+    "voluntary_attrition_90d": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "official_split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "embargo",
+        "validation",
+        "test",
+        "followup"
+      ]
+    }
+  },
+  "required": [
+    "employment_episode_id",
+    "reference_date",
+    "complete_followup_90d",
+    "competing_event_90d",
+    "official_split"
+  ],
+  "additionalProperties": true
+}

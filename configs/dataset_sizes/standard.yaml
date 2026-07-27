@@ -1,0 +1,5 @@
+edition: standard
+synthetic_people: 20000
+reference_months: 48
+followup_months: 3
+seed: 20260728

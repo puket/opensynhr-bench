@@ -1,0 +1,11 @@
+{
+  "title": "OpenSynHR-Bench",
+  "description": "Open temporal synthetic HR benchmark for attrition, drift, fairness, and explainability.",
+  "upload_type": "dataset",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Meesad, Phayung"
+    }
+  ]
+}

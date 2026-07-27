@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "OpenSynHR-Bench"
+message: "Please cite the benchmark release and associated technical report."
+type: software
+version: 0.1.0
+authors:
+  - family-names: "Meesad"
+    given-names: "Phayung"
+repository-code: "https://github.com/pmeesad/opensynhr-bench"
+license: Apache-2.0

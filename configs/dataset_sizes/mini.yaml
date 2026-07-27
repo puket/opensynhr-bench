@@ -1,0 +1,5 @@
+edition: mini
+synthetic_people: 2000
+reference_months: 24
+followup_months: 3
+seed: 20260728

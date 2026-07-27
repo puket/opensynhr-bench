@@ -1,0 +1,10 @@
+scenario_id: S06
+name: gradual_concept_drift
+generator_family: time_varying_hazard
+target_attrition_rate_range: [0.05, 0.11]
+signal_strength: 0.5
+temporal_drift: gradual
+proxy_bias: false
+leakage_trap: false
+label_noise_rate: 0.01
+seeds: [601, 602, 603, 604, 605]

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "employee_master",
+  "type": "object",
+  "properties": {
+    "synthetic_person_id": {
+      "type": "string"
+    },
+    "employment_episode_id": {
+      "type": "string"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "birth_year": {
+      "type": "integer"
+    },
+    "sex_group": {
+      "type": "string"
+    },
+    "education_level": {
+      "type": "string"
+    },
+    "distance_band": {
+      "type": "string"
+    },
+    "contract_type": {
+      "type": "string"
+    },
+    "labor_type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "synthetic_person_id",
+    "employment_episode_id",
+    "hire_date",
+    "contract_type",
+    "labor_type"
+  ],
+  "additionalProperties": true
+}

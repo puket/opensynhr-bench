@@ -1,0 +1,10 @@
+scenario_id: S00
+name: null_signal
+generator_family: latent_hazard
+target_attrition_rate_range: [0.04, 0.08]
+signal_strength: 0.0
+temporal_drift: none
+proxy_bias: false
+leakage_trap: false
+label_noise_rate: 0.0
+seeds: [101, 102, 103, 104, 105]

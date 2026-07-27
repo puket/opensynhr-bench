@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "separation_events",
+  "type": "object",
+  "properties": {
+    "employment_episode_id": {
+      "type": "string"
+    },
+    "notice_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_working_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "separation_type": {
+      "type": "string"
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "employment_episode_id",
+    "last_working_date",
+    "separation_type",
+    "reason_code",
+    "recorded_at"
+  ],
+  "additionalProperties": true
+}

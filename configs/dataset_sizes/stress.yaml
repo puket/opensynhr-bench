@@ -1,0 +1,5 @@
+edition: stress
+synthetic_people: 100000
+reference_months: 60
+followup_months: 3
+seed: 20260728

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated data and outputs
+data/generated/
+outputs/
+artifacts/
+*.parquet
+*.feather
+*.arrow
+*.csv
+
+# Keep intentionally committed sample files
+!data/sample/**
+!benchmarks/official_splits/**
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+configs/sealed_test/*.yaml
+configs/sealed_test/*.json
