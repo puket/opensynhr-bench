@@ -1,0 +1,41 @@
+name: Benchmark Change Proposal
+description: Propose a change that may affect benchmark meaning or compatibility
+title: "[BCP] "
+labels: ["type:benchmark-change", "needs:review"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+    validations:
+      required: true
+  - type: checkboxes
+    id: affected
+    attributes:
+      label: Affected components
+      options:
+        - label: Schema
+        - label: Target definition
+        - label: Official split
+        - label: Scenario
+        - label: Metric
+        - label: Hidden/sealed evaluation
+        - label: Release compatibility
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproducibility and migration impact
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+    validations:
+      required: true

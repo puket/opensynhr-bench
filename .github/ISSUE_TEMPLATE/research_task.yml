@@ -1,0 +1,34 @@
+name: Research task
+description: Define a bounded research or implementation task
+title: "[TASK] "
+labels: ["type:research-task", "status:planned"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What must be achieved and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable completion criteria.
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Expected artifacts
+      description: Code, tests, documentation, reports, or data products.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and constraints
+      description: Include temporal leakage, reproducibility, ethical, and scope risks.

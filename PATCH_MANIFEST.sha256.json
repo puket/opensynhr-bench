@@ -1,0 +1,14 @@
+{
+  ".github/CODEOWNERS": "fb1b587aa424a6e2398dbf3bb42a3a21014d13a432ea04bc6407ad83772c3aed",
+  ".github/ISSUE_TEMPLATE/benchmark_change.yml": "6078bc73e8c7f124a5b117c389e0599197c9ad072797def1084995e36ec63eb5",
+  ".github/ISSUE_TEMPLATE/bug_report.yml": "65fe50d71d6f4c7f7f2fba76ad1d415d43aeea4cf6bb8c49cc445459e913085d",
+  ".github/ISSUE_TEMPLATE/config.yml": "1bf45d12dba90a91b4a2cba58624f77c4b177cf2450b6e5a32519efd133386b7",
+  ".github/ISSUE_TEMPLATE/research_task.yml": "60e687fa45edbfbd0318e1e34150b046ce85fbba6a8809434384cb152a681eab",
+  ".github/pull_request_template.md": "59be774b7fc400830f53ceeff2a33634150f3c2a91e644cd683d561d5cbf1ddb",
+  "PHASE0_PATCH_README_TH.md": "a8e994b8c1b8ff78079b1b3cd75a9a95933bbb1377ad4fb8dd60d11382afb140",
+  "docs/collaboration_workflow.md": "6db2cb14b8bfff8a963f7b30a071982d8eed7341a21267dd56db126804e7d308",
+  "docs/decision_log.md": "90dcbf637b29b95520325e0199c409a6f831e02ddc752cbe9ef2f26344192e57",
+  "docs/phase1_workplan.md": "7a9e7bbd801bb088a79eb57e3873587c84b5f74d17ba1bed802550436263be82",
+  "scripts/apply_phase0_patch.ps1": "4abe44a1423e0deb545afae3dda153893169418ba101b9fdcba8b2241756bc3d",
+  "scripts/configure_private_repo.ps1": "685c852c029bb00d7cca308bc7aab57e06896c2d75a9929382707eeb4b8ee7ca"
+}

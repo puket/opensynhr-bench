@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Research governance question
+    url: https://github.com/pmeesad/opensynhr-bench/discussions
+    about: Use after Discussions are enabled; until then, open a Research task.

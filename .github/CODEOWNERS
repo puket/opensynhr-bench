@@ -1,0 +1,11 @@
+# Benchmark governance and release-control files
+/docs/benchmark_charter.md @pmeesad
+/docs/governance.md @pmeesad
+/docs/research_transparency_protocol.md @pmeesad
+/docs/benchmark_protocol.md @pmeesad
+/configs/sealed_test_hashes/ @pmeesad
+/schemas/ @pmeesad
+/.github/ @pmeesad
+/CITATION.cff @pmeesad
+/.zenodo.json @pmeesad
+/LICENSE* @pmeesad
