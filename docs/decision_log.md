@@ -9,6 +9,9 @@ Use this file for decisions that materially constrain the benchmark.
 | D-003 | 2026-07-28 | Primary horizon is 90 days. | Matches early-warning use case while allowing temporal evaluation. | Benchmark Steward | Accepted |
 | D-004 | 2026-07-28 | GitHub repository remains private during pre-alpha development. | Allows controlled design review before public claims or releases. | Benchmark Steward | Accepted |
 | D-005 | 2026-07-28 | Hidden-test configurations are hash-registered before evaluation. | Reduces designer–evaluator bias and post-result rule changes. | Benchmark Steward | Accepted |
+| D-006 | 2026-07-28 | Approve Benchmark Charter v0.1 for private pre-alpha development. | Establishes the governing research and engineering specification before generator implementation and experimental results. | Benchmark Steward | Accepted |
+| D-007 | 2026-07-28 | Require an independent methodological reviewer before sealed-test approval. | Reduces designer–evaluator bias and protects hidden-test integrity. | Benchmark Steward | Accepted |
+| D-008 | 2026-07-28 | Prohibit public release and DOI assignment during Phase 0 and early Phase 1. | Prevents an incomplete benchmark from being represented as a stable research artifact. | Benchmark Steward | Accepted |
 
 ## Decision procedure
 

@@ -1,5 +1,11 @@
 # OpenSynHR-Bench Charter v0.1
 
+**Status:** Approved by Benchmark Steward  
+**Approval Date:** 28 July 2026  
+**Benchmark Steward:** Assoc. Prof. Dr. Phayung Meesad  
+**Independent Methodological Reviewer:** To be appointed before sealed-test approval  
+**Repository Visibility:** Private — Pre-alpha  
+
 ## 1. Purpose
 
 OpenSynHR-Bench will provide an open, temporal, synthetic benchmark for rigorous graduate-level research on employee attrition prediction and related responsible-AI questions.
@@ -103,3 +109,20 @@ The benchmark does not represent real employees, estimate real attrition rates, 
 - Official benchmark: at least 10 scenarios × 5 seeds
 - GitHub is the development repository
 - DOI releases should be archived through Zenodo or an equivalent repository
+
+## 13. Approval conditions
+
+This Charter is approved as the governing specification for the
+pre-alpha development of OpenSynHR-Bench, subject to the following
+conditions:
+
+1. Canonical schemas and temporal availability rules must be approved
+   separately under Issue #2.
+2. Hidden-test configurations must not be made available to student
+   researchers before the analysis pipeline is locked.
+3. An independent methodological reviewer must verify hidden-test
+   configuration hashes before official evaluation.
+4. No public release or DOI may be issued until the Mini Generator,
+   validation tests, documentation, and baseline report are complete.
+5. Changes affecting target definition, official splits, scenarios,
+   metrics, or benchmark compatibility require a Benchmark Change Proposal.
