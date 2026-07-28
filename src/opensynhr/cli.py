@@ -23,6 +23,11 @@ from opensynhr.generator.population import (
     load_population_config,
     write_population_tables,
 )
+from opensynhr.generator.separation import (
+    generate_separation_events,
+    load_separation_config,
+    write_separation_events,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -86,6 +91,31 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Output directory.",
     )
+
+    separation = subparsers.add_parser(
+        "generate-separations",
+        help="Generate separation and competing-event records.",
+    )
+    separation.add_argument(
+        "--episodes",
+        required=True,
+        help="Input employment_episode Parquet file.",
+    )
+    separation.add_argument(
+        "--attendance",
+        required=True,
+        help="Input attendance_daily Parquet file.",
+    )
+    separation.add_argument(
+        "--config",
+        required=True,
+        help="Separation YAML config.",
+    )
+    separation.add_argument(
+        "--output-dir",
+        required=True,
+        help="Output directory.",
+    )
     return parser
 
 
@@ -126,6 +156,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             config,
         )
         outputs = write_attendance(tables, args.output_dir, config)
+        print(json.dumps(outputs, indent=2, sort_keys=True))
+        return 0
+
+    if args.command == "generate-separations":
+        config = load_separation_config(args.config)
+        episodes = pd.read_parquet(args.episodes)
+        attendance = pd.read_parquet(args.attendance)
+        tables = generate_separation_events(
+            episodes,
+            attendance,
+            config,
+        )
+        outputs = write_separation_events(
+            tables,
+            args.output_dir,
+            config,
+            total_episode_count=len(episodes),
+        )
         print(json.dumps(outputs, indent=2, sort_keys=True))
         return 0
 
