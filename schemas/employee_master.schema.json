@@ -1,43 +1,55 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/employee_master.schema.json",
   "title": "employee_master",
   "type": "object",
   "properties": {
     "synthetic_person_id": {
-      "type": "string"
-    },
-    "employment_episode_id": {
-      "type": "string"
-    },
-    "hire_date": {
       "type": "string",
-      "format": "date"
+      "minLength": 1
     },
     "birth_year": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 1940,
+      "maximum": 2010
     },
     "sex_group": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "F",
+        "M",
+        "X",
+        "UNKNOWN"
+      ]
     },
     "education_level": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "LOWER_SECONDARY",
+        "UPPER_SECONDARY",
+        "VOCATIONAL",
+        "BACHELOR",
+        "POSTGRADUATE",
+        "UNKNOWN"
+      ]
     },
     "distance_band": {
-      "type": "string"
-    },
-    "contract_type": {
-      "type": "string"
-    },
-    "labor_type": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "LT_5KM",
+        "KM_5_15",
+        "KM_15_30",
+        "GT_30KM",
+        "UNKNOWN"
+      ]
     }
   },
   "required": [
     "synthetic_person_id",
-    "employment_episode_id",
-    "hire_date",
-    "contract_type",
-    "labor_type"
+    "birth_year",
+    "sex_group",
+    "education_level",
+    "distance_band"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

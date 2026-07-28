@@ -1,39 +1,62 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/employee_month_features.schema.json",
   "title": "employee_month_features",
   "type": "object",
   "properties": {
     "employment_episode_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "reference_date": {
       "type": "string",
       "format": "date"
+    },
+    "available_history_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "available_history_months": {
+      "type": "number",
+      "minimum": 0
     },
     "tenure_months": {
       "type": "integer",
       "minimum": 0
     },
     "overtime_hours_1m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "overtime_hours_3m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "overtime_hours_6m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "absence_days_1m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "absence_days_3m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "absence_days_6m": {
-      "type": "number"
+      "type": "number",
+      "minimum": 0
     },
     "shift_rotation_3m": {
       "type": "integer",
+      "minimum": 0
+    },
+    "months_since_promotion": {
+      "type": [
+        "number",
+        "null"
+      ],
       "minimum": 0
     },
     "complete_followup_90d": {
@@ -42,10 +65,18 @@
     "competing_event_90d": {
       "type": "boolean"
     },
+    "proactive_prediction_eligible": {
+      "type": "boolean"
+    },
     "voluntary_attrition_90d": {
       "type": [
         "integer",
         "null"
+      ],
+      "enum": [
+        0,
+        1,
+        null
       ]
     },
     "official_split": {
@@ -62,9 +93,22 @@
   "required": [
     "employment_episode_id",
     "reference_date",
+    "available_history_days",
+    "available_history_months",
+    "tenure_months",
+    "overtime_hours_1m",
+    "overtime_hours_3m",
+    "overtime_hours_6m",
+    "absence_days_1m",
+    "absence_days_3m",
+    "absence_days_6m",
+    "shift_rotation_3m",
+    "months_since_promotion",
     "complete_followup_90d",
     "competing_event_90d",
+    "proactive_prediction_eligible",
+    "voluntary_attrition_90d",
     "official_split"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

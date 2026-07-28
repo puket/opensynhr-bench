@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/employment_events.schema.json",
+  "title": "employment_events",
+  "type": "object",
+  "properties": {
+    "employment_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "employment_episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "PROMOTION",
+        "TRANSFER",
+        "SALARY_BAND_CHANGE",
+        "SHIFT_CHANGE",
+        "JOB_LEVEL_CHANGE"
+      ]
+    },
+    "old_value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "new_value": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "employment_event_id",
+    "employment_episode_id",
+    "event_date",
+    "recorded_at",
+    "event_type",
+    "old_value",
+    "new_value"
+  ],
+  "additionalProperties": false
+}

@@ -1,19 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/organization_history.schema.json",
   "title": "organization_history",
   "type": "object",
   "properties": {
     "employment_episode_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "effective_start": {
       "type": "string",
       "format": "date-time"
     },
     "effective_end": {
-      "type": [
-        "string",
-        "null"
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "recorded_at": {
@@ -21,7 +28,8 @@
       "format": "date-time"
     },
     "department_code": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "production_line": {
       "type": [
@@ -30,26 +38,33 @@
       ]
     },
     "job_level": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "salary_band": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "shift_code": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "supervisor_cluster": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
     "employment_episode_id",
     "effective_start",
+    "effective_end",
     "recorded_at",
     "department_code",
+    "production_line",
     "job_level",
     "salary_band",
-    "shift_code"
+    "shift_code",
+    "supervisor_cluster"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

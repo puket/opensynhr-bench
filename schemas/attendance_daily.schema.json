@@ -1,52 +1,76 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/attendance_daily.schema.json",
   "title": "attendance_daily",
   "type": "object",
   "properties": {
     "employment_episode_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "work_date": {
       "type": "string",
       "format": "date"
     },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "scheduled_hours": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 24
     },
     "actual_hours": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 24
     },
     "overtime_hours": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 16
     },
     "late_minutes": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 1440
     },
     "early_leave_minutes": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 1440
     },
     "absence_code": {
       "type": [
         "string",
         "null"
+      ],
+      "enum": [
+        null,
+        "SICK",
+        "PERSONAL",
+        "UNPAID",
+        "ABSENT",
+        "OTHER"
       ]
     },
     "shift_code": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
     "employment_episode_id",
     "work_date",
+    "recorded_at",
     "scheduled_hours",
     "actual_hours",
     "overtime_hours",
+    "late_minutes",
+    "early_leave_minutes",
+    "absence_code",
     "shift_code"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

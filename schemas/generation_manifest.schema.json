@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/generation_manifest.schema.json",
+  "title": "generation_manifest",
+  "type": "object",
+  "properties": {
+    "dataset_instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generator_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition": {
+      "type": "string",
+      "enum": [
+        "mini",
+        "standard",
+        "stress"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "row_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "file_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "notice_buffer_days": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "dataset_instance_id",
+    "benchmark_version",
+    "generator_version",
+    "scenario_id",
+    "edition",
+    "seed",
+    "config_sha256",
+    "created_at",
+    "row_counts",
+    "file_sha256",
+    "notice_buffer_days"
+  ],
+  "additionalProperties": false
+}

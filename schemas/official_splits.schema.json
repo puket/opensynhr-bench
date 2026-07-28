@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/official_splits.schema.json",
+  "title": "official_splits",
+  "type": "object",
+  "properties": {
+    "reference_month": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "embargo",
+        "validation",
+        "test",
+        "followup"
+      ]
+    },
+    "split_order": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "reference_month",
+    "split",
+    "split_order"
+  ],
+  "additionalProperties": false
+}

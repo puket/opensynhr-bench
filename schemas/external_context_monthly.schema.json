@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/external_context_monthly.schema.json",
+  "title": "external_context_monthly",
+  "type": "object",
+  "properties": {
+    "context_month": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "production_demand_index": {
+      "type": "number",
+      "minimum": 0
+    },
+    "labor_market_pressure_index": {
+      "type": "number",
+      "minimum": 0
+    },
+    "bonus_period_flag": {
+      "type": "boolean"
+    },
+    "restructuring_flag": {
+      "type": "boolean"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "context_month",
+    "production_demand_index",
+    "labor_market_pressure_index",
+    "bonus_period_flag",
+    "restructuring_flag",
+    "recorded_at"
+  ],
+  "additionalProperties": false
+}

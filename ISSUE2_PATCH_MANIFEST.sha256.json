@@ -1,0 +1,22 @@
+{
+  "ISSUE2_PATCH_README_TH.md": "2d0c344cd3271d0d3f8283156477446a59351fc6131cd8606bc68e31a0531cd4",
+  "docs/data_contracts.md": "aa3eab121884169f4abeed180a34bb5cb3d8d6ef3682ea9b3ad333f3cfcebf0e",
+  "docs/decision_log_issue2_append.md": "1daa38656197fe49f078e25c65d468e40cc402d9449c640169621fb2ce96fb48",
+  "docs/schema_lock_record.md": "fb5fa32e6dc550ca9f3257b25124e19d8520ebd851f158c71dc6cc0941517384",
+  "docs/separation_taxonomy.md": "28d9489caf477dd4be382e12786443a1aa7b51fc4c72e6b1756a8d3e96b7faed",
+  "docs/temporal_availability_rules.md": "4a129a772ecf2925414f7b63df98eaa373c664924253333a09f788441e2b5acb",
+  "schemas/attendance_daily.schema.json": "0356676fe5184cefce482c4422c43642cd1221b16eb1a007872b5c5b56670692",
+  "schemas/employee_master.schema.json": "924a9f656b02cde04368aeef9012751720abf515a3b9a6f2b79bef24df3c0c3e",
+  "schemas/employee_month_features.schema.json": "878ef00a5939aebeee50fecce16635fd0e2400c5dbd43a1d25743b8f9caf679b",
+  "schemas/employment_episode.schema.json": "c5990bca45f0b0e4c7e7cf932c449fb34a990d9fb7cd24f7b2a1b87198209b52",
+  "schemas/employment_events.schema.json": "f7cf451c946ca10822fd33c60f0ca7b97b227ee437c888d7d760c727db0127af",
+  "schemas/external_context_monthly.schema.json": "5815ffaab9e610e7fe4aee669958308e952e0f7a5d02c54d3d5db2a15eb587e2",
+  "schemas/generation_manifest.schema.json": "a06fabe70fb3fe1a88da796750c034208d672b5b872b6f7bf4bb2d90270a445b",
+  "schemas/official_splits.schema.json": "7ab8bb32056da44882ed770e3f008a54073db0125979b70d3f5d733a6363da90",
+  "schemas/organization_history.schema.json": "9d265157cf2e5a9c102dc56ea5cb84f406979faf9e3d94589fa40f456f3598b0",
+  "schemas/separation_events.schema.json": "30a8128eef11f11a465f800299b7e3f12c06f3b43f710b29a62de38c0a2356ac",
+  "scripts/apply_issue2_schema_patch.ps1": "ee93fe15e418b274ba88ec99938be8c90a35a19d161ebd2bbb6dda9cb1657cc8",
+  "src/opensynhr/contracts.py": "2daea22e8f09f2d7bded8bebb11233e68f2c0e18365aec7db47a1da70f36e62b",
+  "tests/schema/test_canonical_contracts.py": "07028db37edaf450338942577dc80d55ae9557f901bedc96dfe514568b21bf34",
+  "tests/temporal/test_temporal_contracts.py": "fac2c6a8f472fb9ada5cd5dfe63a37994f1b6f2a5b74c5aab24e54316f934c28"
+}

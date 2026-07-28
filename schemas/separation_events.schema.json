@@ -1,15 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/separation_events.schema.json",
   "title": "separation_events",
   "type": "object",
   "properties": {
+    "separation_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "employment_episode_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "notice_date": {
-      "type": [
-        "string",
-        "null"
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "last_working_date": {
@@ -17,10 +28,22 @@
       "format": "date"
     },
     "separation_type": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "VOLUNTARY_RESIGNATION",
+        "TERMINATION_EMPLOYER",
+        "RETIREMENT",
+        "CONTRACT_END",
+        "INTERNAL_TRANSFER",
+        "DEATH",
+        "MUTUAL_SEPARATION",
+        "ABANDONMENT",
+        "OTHER_NON_TARGET"
+      ]
     },
     "reason_code": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "recorded_at": {
       "type": "string",
@@ -28,11 +51,13 @@
     }
   },
   "required": [
+    "separation_event_id",
     "employment_episode_id",
+    "notice_date",
     "last_working_date",
     "separation_type",
     "reason_code",
     "recorded_at"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

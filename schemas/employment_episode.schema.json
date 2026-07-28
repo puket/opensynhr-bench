@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pmeesad/opensynhr-bench/schemas/employment_episode.schema.json",
+  "title": "employment_episode",
+  "type": "object",
+  "properties": {
+    "employment_episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic_person_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "episode_end_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "contract_type": {
+      "type": "string",
+      "enum": [
+        "PERMANENT",
+        "FIXED_TERM"
+      ]
+    },
+    "labor_type": {
+      "type": "string",
+      "enum": [
+        "DIRECT",
+        "INDIRECT"
+      ]
+    },
+    "planned_contract_end_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "employment_episode_id",
+    "synthetic_person_id",
+    "episode_start_date",
+    "episode_end_date",
+    "contract_type",
+    "labor_type",
+    "planned_contract_end_date"
+  ],
+  "additionalProperties": false
+}
