@@ -5,7 +5,14 @@ import json
 from collections.abc import Sequence
 from dataclasses import asdict
 
+import pandas as pd
+
 from opensynhr.config import load_scenario
+from opensynhr.generator.organization_history import (
+    generate_organization_history,
+    load_organization_history_config,
+    write_organization_history,
+)
 from opensynhr.generator.population import (
     generate_population,
     load_population_config,
@@ -29,6 +36,26 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.add_argument('--config', required=True, help='Population YAML config.')
     generate.add_argument('--output-dir', required=True, help='Output directory.')
+
+    organization = subparsers.add_parser(
+        'generate-organization-history',
+        help='Generate effective-dated organization history.',
+    )
+    organization.add_argument(
+        '--episodes',
+        required=True,
+        help='Input employment_episode Parquet file.',
+    )
+    organization.add_argument(
+        '--config',
+        required=True,
+        help='Organization-history YAML config.',
+    )
+    organization.add_argument(
+        '--output-dir',
+        required=True,
+        help='Output directory.',
+    )
     return parser
 
 
@@ -44,6 +71,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         config = load_population_config(args.config)
         tables = generate_population(config)
         outputs = write_population_tables(tables, args.output_dir, config)
+        print(json.dumps(outputs, indent=2, sort_keys=True))
+        return 0
+
+    if args.command == 'generate-organization-history':
+        config = load_organization_history_config(args.config)
+        episodes = pd.read_parquet(args.episodes)
+        tables = generate_organization_history(episodes, config)
+        outputs = write_organization_history(
+            tables,
+            args.output_dir,
+            config,
+        )
         print(json.dumps(outputs, indent=2, sort_keys=True))
         return 0
 
