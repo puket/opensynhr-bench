@@ -1,0 +1,248 @@
+schema_version: "0.1-draft"
+
+benchmark:
+  name: OpenSynHR-Bench
+  module: manufacturing_attrition_v1
+  benchmark_release: v0.1.0-rc2
+  task: voluntary_attrition_within_90_days
+  evaluation_unit: employment_episode_reference_month
+
+dataset:
+  feature_artifact: employee_month_features.parquet
+  split_artifact: official_splits.parquet
+  manifest_artifact: generation_manifest.json
+  require_verified_manifest: true
+
+columns:
+  episode_id: employment_episode_id
+  reference_date: reference_date
+  target: voluntary_attrition_90d
+  official_split: official_split
+  complete_followup: complete_followup_90d
+  competing_event: competing_event_90d
+  proactive_eligible: proactive_prediction_eligible
+
+split_mapping:
+  reference_month: reference_month
+  split: split
+  split_order: split_order
+  reference_month_format: "%Y-%m"
+
+splits:
+  allowed:
+    - train
+    - validation
+    - embargo
+    - test
+    - followup
+  supervised:
+    - train
+    - validation
+    - test
+  excluded:
+    - embargo
+    - followup
+  training: train
+  threshold_selection: validation
+  final_evaluation: test
+  random_row_split_allowed: false
+
+eligibility:
+  require_true:
+    - complete_followup_90d
+    - proactive_prediction_eligible
+  require_false:
+    - competing_event_90d
+  require_non_null:
+    - voluntary_attrition_90d
+  incomplete_followup_policy: exclude
+  competing_event_policy: exclude_from_binary_metrics
+  ineligible_row_policy: exclude
+  embargo_split_policy: exclude_from_supervised_metrics
+  followup_split_policy: exclude_from_supervised_metrics
+
+features:
+  numeric:
+    - available_history_days
+    - available_history_months
+    - tenure_months
+    - overtime_hours_1m
+    - overtime_hours_3m
+    - overtime_hours_6m
+    - absence_days_1m
+    - absence_days_3m
+    - absence_days_6m
+    - shift_rotation_3m
+    - months_since_promotion
+
+  categorical: []
+
+  identifier_fields:
+    - employment_episode_id
+
+  temporal_audit_fields:
+    - reference_date
+    - official_split
+
+  label_control_fields:
+    - complete_followup_90d
+    - competing_event_90d
+    - proactive_prediction_eligible
+    - voluntary_attrition_90d
+
+  forbidden_model_inputs:
+    - employment_episode_id
+    - reference_date
+    - official_split
+    - complete_followup_90d
+    - competing_event_90d
+    - proactive_prediction_eligible
+    - voluntary_attrition_90d
+
+preprocessing:
+  fit_split: train
+  numeric:
+    missing_value_strategy: median
+    scale_for_linear_models: true
+  categorical:
+    enabled: false
+    missing_value_strategy: most_frequent
+    encoding: one_hot
+    handle_unknown: ignore
+  deterministic_feature_order: true
+
+models:
+  prevalence:
+    enabled: true
+    implementation: custom_train_prevalence
+
+  logistic_regression:
+    enabled: true
+    implementation: sklearn.linear_model.LogisticRegression
+    parameters:
+      solver: lbfgs
+      max_iter: 2000
+      class_weight: null
+
+  decision_tree:
+    enabled: true
+    implementation: sklearn.tree.DecisionTreeClassifier
+    parameters:
+      max_depth: 5
+      min_samples_leaf: 20
+      class_weight: null
+      random_state: 20260729
+
+  random_forest:
+    enabled: true
+    implementation: sklearn.ensemble.RandomForestClassifier
+    parameters:
+      n_estimators: 200
+      max_depth: 8
+      min_samples_leaf: 10
+      class_weight: null
+      random_state: 20260729
+      n_jobs: 1
+
+  histogram_gradient_boosting:
+    enabled: true
+    implementation: sklearn.ensemble.HistGradientBoostingClassifier
+    parameters:
+      max_iter: 100
+      max_depth: 6
+      learning_rate: 0.1
+      random_state: 20260729
+
+metrics:
+  primary: average_precision
+  discrimination:
+    - average_precision
+    - roc_auc
+  probabilistic:
+    - log_loss
+    - brier_score
+  threshold:
+    - precision
+    - recall
+    - f1
+    - specificity
+    - true_positive
+    - false_positive
+    - true_negative
+    - false_negative
+
+calibration:
+  expected_calibration_error:
+    enabled: true
+    bins: 10
+    binning: uniform
+  calibration_intercept: false
+  calibration_slope: false
+
+threshold_selection:
+  split: validation
+  strategy: maximize_f1_on_fixed_grid
+  grid:
+    minimum: 0.01
+    maximum: 0.99
+    step: 0.01
+  tie_break:
+    - higher_precision
+    - lower_threshold
+  test_split_selection_allowed: false
+
+temporal_diagnostics:
+  enabled: true
+  grouping: reference_month
+  minimum_rows_per_period: 30
+  minimum_positive_rows_per_period: 5
+  report_prevalence: true
+  report_missingness: true
+  report_metrics_by_period: true
+
+subgroup_diagnostics:
+  enabled: false
+  fields: []
+  reason: >-
+    The v0.1.0-rc2 employee-month feature contract contains no approved
+    subgroup or protected-attribute fields. Subgroup diagnostics must remain
+    disabled until a versioned and temporally valid subgroup artifact is
+    introduced.
+
+explainability:
+  enabled: false
+  reason: >-
+    Explainability implementation is deferred until the deterministic baseline
+    model and evaluation-report contracts are complete.
+  planned_methods:
+    - logistic_regression_coefficients
+    - tree_feature_importance
+    - permutation_importance
+
+uncertainty:
+  enabled: false
+  planned_resampling_unit: employment_episode_id
+  naive_row_bootstrap_allowed: false
+
+reproducibility:
+  evaluation_seed: 20260729
+  require_source_commit: true
+  require_generation_manifest_hash: true
+  require_evaluation_config_hash: true
+  require_package_versions: true
+  record_feature_order: true
+  sort_json_keys: true
+  floating_point_decimal_places: 12
+
+outputs:
+  report_filename: benchmark_evaluation_report.json
+  predictions_filename: benchmark_predictions.parquet
+  model_summary_filename: benchmark_model_summary.json
+  include_raw_generated_dataset: false
+
+limitations:
+  synthetic_data_only: true
+  real_world_predictive_validity_claim_allowed: false
+  real_world_fairness_claim_allowed: false
+  causal_claim_allowed: false
+  employment_decision_use_allowed: false
