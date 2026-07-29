@@ -13,6 +13,11 @@ from opensynhr.generator.attendance import (
     load_attendance_config,
     write_attendance,
 )
+from opensynhr.generator.feature_mart import (
+    build_feature_mart,
+    load_feature_mart_config,
+    write_feature_mart,
+)
 from opensynhr.generator.organization_history import (
     generate_organization_history,
     load_organization_history_config,
@@ -116,6 +121,41 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Output directory.",
     )
+
+    feature_mart = subparsers.add_parser(
+        "build-feature-mart",
+        help="Build employee-month features and 90-day labels.",
+    )
+    feature_mart.add_argument(
+        "--episodes",
+        required=True,
+        help="Input employment_episode Parquet file.",
+    )
+    feature_mart.add_argument(
+        "--attendance",
+        required=True,
+        help="Input attendance_daily Parquet file.",
+    )
+    feature_mart.add_argument(
+        "--organization-history",
+        required=True,
+        help="Input organization_history Parquet file.",
+    )
+    feature_mart.add_argument(
+        "--separations",
+        required=True,
+        help="Input separation_events Parquet file.",
+    )
+    feature_mart.add_argument(
+        "--config",
+        required=True,
+        help="Feature-mart YAML config.",
+    )
+    feature_mart.add_argument(
+        "--output-dir",
+        required=True,
+        help="Output directory.",
+    )
     return parser
 
 
@@ -174,6 +214,23 @@ def main(argv: Sequence[str] | None = None) -> int:
             config,
             total_episode_count=len(episodes),
         )
+        print(json.dumps(outputs, indent=2, sort_keys=True))
+        return 0
+
+    if args.command == "build-feature-mart":
+        config = load_feature_mart_config(args.config)
+        episodes = pd.read_parquet(args.episodes)
+        attendance = pd.read_parquet(args.attendance)
+        organization_history = pd.read_parquet(args.organization_history)
+        separations = pd.read_parquet(args.separations)
+        tables = build_feature_mart(
+            episodes,
+            attendance,
+            organization_history,
+            separations,
+            config,
+        )
+        outputs = write_feature_mart(tables, args.output_dir, config)
         print(json.dumps(outputs, indent=2, sort_keys=True))
         return 0
 

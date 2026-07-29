@@ -1,0 +1,25 @@
+observation_start_month: 2021-01
+observation_end_date: 2024-03-31
+horizon_days: 90
+average_month_days: 30.4375
+
+job_level_order:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J5
+
+split_plan:
+  - split: train
+    months: 18
+  - split: embargo
+    months: 2
+  - split: validation
+    months: 6
+  - split: embargo
+    months: 2
+  - split: test
+    months: 8
+  - split: followup
+    months: 3

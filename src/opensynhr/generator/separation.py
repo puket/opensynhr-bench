@@ -12,9 +12,9 @@ import yaml
 
 from opensynhr.contracts import (
     COMPETING_SEPARATION_TYPES,
+    TARGET_SEPARATION_TYPE,
     ContractType,
     SeparationType,
-    TARGET_SEPARATION_TYPE,
 )
 
 _NON_CONTRACT_TYPES = tuple(
@@ -720,11 +720,12 @@ def validate_separation_events(
             raise ValueError(
                 "last_working_date exceeds the observation_end_date."
             )
-        if notice_date is not None:
-            if notice_date < episode_start or notice_date > last_working_date:
-                raise ValueError(
-                    "notice_date must fall within the employment episode."
-                )
+        if notice_date is not None and (
+            notice_date < episode_start or notice_date > last_working_date
+        ):
+            raise ValueError(
+                "notice_date must fall within the employment episode."
+            )
         if (
             event.separation_type
             == SeparationType.VOLUNTARY_RESIGNATION.value

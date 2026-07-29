@@ -7,9 +7,9 @@ import pytest
 
 from opensynhr.contracts import (
     COMPETING_SEPARATION_TYPES,
+    TARGET_SEPARATION_TYPE,
     ContractType,
     SeparationType,
-    TARGET_SEPARATION_TYPE,
 )
 from opensynhr.generator.attendance import (
     AttendanceGeneratorConfig,
