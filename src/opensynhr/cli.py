@@ -18,6 +18,13 @@ from opensynhr.generator.feature_mart import (
     load_feature_mart_config,
     write_feature_mart,
 )
+from opensynhr.generator.manifest import (
+    build_generation_manifest,
+    load_generation_manifest_config,
+    verify_generation_manifest,
+    write_generation_manifest,
+    write_verification_report,
+)
 from opensynhr.generator.organization_history import (
     generate_organization_history,
     load_organization_history_config,
@@ -156,6 +163,60 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Output directory.",
     )
+
+    manifest = subparsers.add_parser(
+        "create-generation-manifest",
+        help="Create a deterministic dataset generation manifest.",
+    )
+    manifest.add_argument(
+        "--dataset-dir",
+        required=True,
+        help="Directory containing generated Parquet files.",
+    )
+    manifest.add_argument(
+        "--config",
+        required=True,
+        help="Generation-manifest YAML config.",
+    )
+    manifest.add_argument(
+        "--repo-root",
+        default=".",
+        help="Repository root used to resolve configs and schemas.",
+    )
+    manifest.add_argument(
+        "--output",
+        required=True,
+        help="Output generation_manifest.json path.",
+    )
+
+    verify_manifest = subparsers.add_parser(
+        "verify-generation-manifest",
+        help="Verify a dataset against its generation manifest.",
+    )
+    verify_manifest.add_argument(
+        "--manifest",
+        required=True,
+        help="Input generation_manifest.json path.",
+    )
+    verify_manifest.add_argument(
+        "--dataset-dir",
+        required=True,
+        help="Directory containing generated Parquet files.",
+    )
+    verify_manifest.add_argument(
+        "--config",
+        required=True,
+        help="Generation-manifest YAML config.",
+    )
+    verify_manifest.add_argument(
+        "--repo-root",
+        default=".",
+        help="Repository root used to resolve configs and schemas.",
+    )
+    verify_manifest.add_argument(
+        "--report",
+        help="Optional JSON verification-report output path.",
+    )
     return parser
 
 
@@ -233,6 +294,40 @@ def main(argv: Sequence[str] | None = None) -> int:
         outputs = write_feature_mart(tables, args.output_dir, config)
         print(json.dumps(outputs, indent=2, sort_keys=True))
         return 0
+
+    if args.command == "create-generation-manifest":
+        config = load_generation_manifest_config(args.config)
+        manifest = build_generation_manifest(
+            args.dataset_dir,
+            config,
+            args.repo_root,
+        )
+        output = write_generation_manifest(
+            manifest,
+            args.output,
+            args.repo_root,
+        )
+        print(
+            json.dumps(
+                {"generation_manifest": output},
+                indent=2,
+                sort_keys=True,
+            )
+        )
+        return 0
+
+    if args.command == "verify-generation-manifest":
+        config = load_generation_manifest_config(args.config)
+        report = verify_generation_manifest(
+            args.manifest,
+            args.dataset_dir,
+            config,
+            args.repo_root,
+        )
+        if args.report:
+            write_verification_report(report, args.report)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0 if report["verified"] else 2
 
     return 1
 
