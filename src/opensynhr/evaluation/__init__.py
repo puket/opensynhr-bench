@@ -21,6 +21,19 @@ from opensynhr.evaluation.dataset import (
     EvaluationSplitDataset,
     materialize_evaluation_dataset,
 )
+from opensynhr.evaluation.models import (
+    BaselineModelConfig,
+    BaselineModelScores,
+    EvaluationModelError,
+    EvaluationModelsConfig,
+    FittedBaselineModel,
+    ModelScoreDataset,
+    fit_and_score_baseline_models,
+    fit_baseline_models,
+    load_evaluation_models_config,
+    score_baseline_models,
+    score_fitted_baseline_model,
+)
 from opensynhr.evaluation.preprocessing import (
     EvaluationPreprocessingConfig,
     EvaluationPreprocessingError,
@@ -33,6 +46,8 @@ from opensynhr.evaluation.preprocessing import (
 )
 
 __all__ = [
+    "BaselineModelConfig",
+    "BaselineModelScores",
     "EvaluationArtifactError",
     "EvaluationArtifactPaths",
     "EvaluationArtifacts",
@@ -42,18 +57,27 @@ __all__ = [
     "EvaluationDatasetBundle",
     "EvaluationDatasetError",
     "EvaluationFeatures",
+    "EvaluationModelError",
+    "EvaluationModelsConfig",
     "EvaluationPreprocessingConfig",
     "EvaluationPreprocessingError",
     "EvaluationSplitDataset",
     "EvaluationSplits",
+    "FittedBaselineModel",
     "FittedEvaluationPreprocessor",
+    "ModelScoreDataset",
     "PreprocessedEvaluationBundle",
     "SplitArtifactSummary",
+    "fit_and_score_baseline_models",
+    "fit_baseline_models",
     "fit_evaluation_preprocessor",
     "fit_transform_evaluation_dataset",
     "load_evaluation_artifacts",
     "load_evaluation_config",
+    "load_evaluation_models_config",
     "load_evaluation_preprocessing_config",
     "materialize_evaluation_dataset",
+    "score_baseline_models",
+    "score_fitted_baseline_model",
     "transform_evaluation_dataset",
 ]
