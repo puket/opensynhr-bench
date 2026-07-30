@@ -11,6 +11,7 @@ dataset:
   feature_artifact: employee_month_features.parquet
   split_artifact: official_splits.parquet
   manifest_artifact: generation_manifest.json
+  manifest_config: configs/generator/generation_manifest_mini.yaml
   require_verified_manifest: true
 
 columns:
