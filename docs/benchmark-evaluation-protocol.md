@@ -189,6 +189,31 @@ Report:
 - calibration slope where implemented
 - expected calibration error using a documented binning rule
 
+The official expected-calibration-error implementation uses the following
+uniform-bin contract:
+
+- for `B` bins, probability edges are `e_i = i / B` for
+  `i = 0, ..., B`
+- bins `0, ..., B - 2` use left-closed, right-open intervals
+  `[e_i, e_(i+1))`
+- the final bin uses the closed interval `[e_(B-1), 1.0]`
+- a probability exactly equal to an internal edge enters the
+  higher-index bin
+- probabilities `0.0` and `1.0` enter the first and final bins,
+  respectively
+- all configured bins must be reported in ascending order
+- empty bins report row count and positive count as zero
+- empty-bin mean probability, observed event rate, and absolute gap are
+  unavailable rather than zero
+- an empty bin contributes `0.0` to expected calibration error
+
+For non-empty bin `b`, the weighted contribution is
+
+`(n_b / n) * abs(mean_probability_b - observed_event_rate_b)`.
+
+Expected calibration error is the sum of the weighted contributions across all
+configured bins. This diagnostic does not refit or alter model probabilities.
+
 ### 10.3 Threshold Metrics
 
 Report at a documented validation-selected threshold:
