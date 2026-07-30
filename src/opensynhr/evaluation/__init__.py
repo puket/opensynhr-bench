@@ -15,6 +15,12 @@ from opensynhr.evaluation.config import (
     EvaluationSplits,
     load_evaluation_config,
 )
+from opensynhr.evaluation.dataset import (
+    EvaluationDatasetBundle,
+    EvaluationDatasetError,
+    EvaluationSplitDataset,
+    materialize_evaluation_dataset,
+)
 
 __all__ = [
     "EvaluationArtifactError",
@@ -23,9 +29,13 @@ __all__ = [
     "EvaluationColumns",
     "EvaluationConfig",
     "EvaluationConfigError",
+    "EvaluationDatasetBundle",
+    "EvaluationDatasetError",
     "EvaluationFeatures",
+    "EvaluationSplitDataset",
     "EvaluationSplits",
     "SplitArtifactSummary",
     "load_evaluation_artifacts",
     "load_evaluation_config",
+    "materialize_evaluation_dataset",
 ]
