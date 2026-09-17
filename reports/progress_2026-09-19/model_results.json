@@ -1,0 +1,129 @@
+{
+  "dataset_instance_id": "S01-mini-seed20260728",
+  "evaluation_config": "configs\\evaluation\\manufacturing_attrition_v1.yaml",
+  "evaluation_seed": 20260729,
+  "splits_reported": [
+    "train",
+    "validation"
+  ],
+  "test_split_touched": false,
+  "preprocessing": {
+    "imputation": "median",
+    "scaling": true,
+    "fit_split": "train"
+  },
+  "models": {
+    "decision_tree": {
+      "implementation": "sklearn.tree.DecisionTreeClassifier",
+      "parameters": {
+        "max_depth": 5,
+        "min_samples_leaf": 20,
+        "class_weight": null,
+        "random_state": 20260729
+      },
+      "random_state": 20260729
+    },
+    "random_forest": {
+      "implementation": "sklearn.ensemble.RandomForestClassifier",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 10,
+        "class_weight": null,
+        "random_state": 20260729,
+        "n_jobs": 1
+      },
+      "random_state": 20260729
+    },
+    "histogram_gradient_boosting": {
+      "implementation": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "parameters": {
+        "max_iter": 100,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "random_state": 20260729
+      },
+      "random_state": 20260729
+    },
+    "xgboost": {
+      "implementation": "xgboost.XGBClassifier",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "tree_method": "hist",
+        "random_state": 20260729,
+        "n_jobs": 1,
+        "eval_metric": "aucpr"
+      },
+      "random_state": 20260729
+    }
+  },
+  "selected_threshold_on_validation": {
+    "decision_tree": 0.01,
+    "random_forest": 0.01,
+    "histogram_gradient_boosting": 0.01,
+    "xgboost": 0.01
+  },
+  "validation_metrics": {
+    "decision_tree": {
+      "average_precision": 0.0232,
+      "roc_auc": 0.4833,
+      "log_loss": 0.1808,
+      "brier_score": 0.0257,
+      "ece": 0.0126,
+      "threshold(selected_on_validation)": 0.01,
+      "precision": 0.0252,
+      "recall": 0.5472,
+      "f1": 0.0481,
+      "true_positive": 87,
+      "false_positive": 3371
+    },
+    "random_forest": {
+      "average_precision": 0.0292,
+      "roc_auc": 0.5179,
+      "log_loss": 0.1236,
+      "brier_score": 0.024,
+      "ece": 0.0014,
+      "threshold(selected_on_validation)": 0.01,
+      "precision": 0.026,
+      "recall": 0.761,
+      "f1": 0.0503,
+      "true_positive": 121,
+      "false_positive": 4530
+    },
+    "histogram_gradient_boosting": {
+      "average_precision": 0.0288,
+      "roc_auc": 0.5453,
+      "log_loss": 0.1374,
+      "brier_score": 0.0244,
+      "ece": 0.0154,
+      "threshold(selected_on_validation)": 0.01,
+      "precision": 0.0311,
+      "recall": 0.434,
+      "f1": 0.0581,
+      "true_positive": 69,
+      "false_positive": 2147
+    },
+    "xgboost": {
+      "average_precision": 0.0326,
+      "roc_auc": 0.5754,
+      "log_loss": 0.1327,
+      "brier_score": 0.024,
+      "ece": 0.0139,
+      "threshold(selected_on_validation)": 0.01,
+      "precision": 0.0328,
+      "recall": 0.4654,
+      "f1": 0.0613,
+      "true_positive": 74,
+      "false_positive": 2183
+    }
+  },
+  "validation_prevalence": 0.0242,
+  "package_versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
