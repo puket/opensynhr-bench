@@ -116,7 +116,16 @@
 ### ✅ เฟส 1 + เฟส 2 (รอบแรก) เสร็จ 15 ก.ย. 2569 — เพื่อรายงานความคืบหน้าส่งอาจารย์ **19 ก.ย. 2569** (Word .docx)
 
 **Script อยู่ที่ `analysis/`** (แยกจาก `src/` ของอาจารย์) รันจากราก repo ด้วย `.\.venv\Scripts\python.exe analysis\<file>.py` — output ทั้งหมดใน `reports/progress_2026-09-19/` (CSV/JSON/PNG/parquet)
-**คำสั่งเดียวรันทั้ง pipeline (17 ก.ย.): `.\analysis\run_all.ps1`** (verify manifest → 01 → 02 → 03, ~50 วินาที) + `analysis/README.md` อธิบายทุก script — พิสูจน์แล้วว่ารันซ้ำได้ตารางผลลัพธ์ตรงกันทุกไบต์ (MD5) | ⚠️ ไฟล์ .ps1 ที่มีภาษาไทยต้องบันทึกเป็น **UTF-8 with BOM** ไม่งั้น Windows PowerShell 5.1 parse ไม่ผ่าน | เจ้าของกังวลว่าอาจารย์จะถามวิธีรัน → ให้ตอบว่า "script ใน analysis/ รันจาก terminal, seed คงที่, ใช้ Claude Code ช่วยเขียน/อธิบายแต่โค้ดตรวจสอบได้ใน repo"
+**คำสั่งเดียวรันทั้ง pipeline (17 ก.ย.): `.\analysis\run_all.ps1`** (ต้องมี `.\` นำหน้า, รันจากราก repo, ~50 วินาที) — เจ้าของทดสอบรันเองสำเร็จแล้ว 17 ก.ย. | `analysis/README.md` = เอกสารสำหรับอาจารย์ | พิสูจน์แล้วว่ารันซ้ำได้ตารางผลลัพธ์ตรงกันทุกไบต์ (MD5)
+
+| ขั้น | คำสั่งที่ run_all.ps1 รันให้ (พิมพ์เองทีละบรรทัดก็ได้) | ทำอะไร | ผลลัพธ์ |
+|---|---|---|---|
+| 0 | `.\.venv\Scripts\opensynhr.exe verify-generation-manifest --manifest data/S01-mini/generation_manifest.json --dataset-dir data/S01-mini --config configs/generator/generation_manifest_mini.yaml --repo-root . --report data/S01-mini/verification_report.json` | ตรวจ SHA-256 ของ dataset 7 ไฟล์เทียบ manifest (ไม่ generate ใหม่) | `verified: true` |
+| 1 | `.\.venv\Scripts\python.exe analysis/01_feasibility_audit.py` | นับแถว/positives ต่อ split, missing, distribution, feature-vs-label (train เท่านั้น), leakage screen, positive rate รายเดือน | 5 CSV + 5 PNG + `audit_summary.json` → GO |
+| 2 | `.\.venv\Scripts\python.exe analysis/02_baseline_models.py` | preprocessing fit บน train → DT/RF/HistGB (contract) + XGBoost → metrics train + validation, threshold บน validation, ECE, importance (**test ไม่ถูกแตะ**) | 3 CSV + 4 PNG + `model_results.json` + `predictions_train_validation.parquet` |
+| 3 | `.\.venv\Scripts\python.exe analysis/03_bootstrap_ci_validation.py` | cluster bootstrap 1,000 รอบ (ตาม episode) → CI ของ PR-AUC/ROC-AUC; Top-K 5/10/20% + Lift; Go/No-Go 4 เกณฑ์ (proposal 7.1.3) | 2 CSV + `go_no_go_proposal_7_1_3.json` → GO |
+
+ลำดับสำคัญ: 03 ต้องรันหลัง 02 (ใช้ predictions parquet) และ 01 (ใช้ monthly prevalence + audit_summary) | ⚠️ ไฟล์ .ps1 ที่มีภาษาไทยต้องบันทึกเป็น **UTF-8 with BOM** ไม่งั้น Windows PowerShell 5.1 parse ไม่ผ่าน | เจ้าของกังวลว่าอาจารย์จะถามวิธีรัน → ให้ตอบว่า "script ใน analysis/ รันจาก terminal ด้วย `.\analysis\run_all.ps1`, seed คงที่, ใช้ Claude Code ช่วยเขียน/อธิบายแต่โค้ดตรวจสอบได้ใน repo"
 - `01_feasibility_audit.py` — โหลดผ่าน benchmark API, missing, distribution, feature-vs-label (train เท่านั้น), leakage screen (univariate AUC), monthly prevalence → **GO** ทุกเกณฑ์
 - `02_baseline_models.py` — preprocessing ของ benchmark (fit train) + DT/RF/HistGB ตาม contract (กรอง LR/Prevalence ออกในหน่วยความจำ ไม่แก้ YAML) + XGBoost (param เทียบ HistGB) → metrics **train + validation เท่านั้น** (ใช้ `_score_split` ทีละ split เพื่อไม่ score test) — ติดตั้ง `matplotlib`, `xgboost` แล้ว
 
