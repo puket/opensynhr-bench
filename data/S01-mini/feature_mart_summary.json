@@ -1,0 +1,64 @@
+{
+  "competing_event_rows": 767,
+  "complete_followup_rows": 31567,
+  "config": {
+    "average_month_days": 30.4375,
+    "horizon_days": 90,
+    "job_level_order": [
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5"
+    ],
+    "observation_end_date": "2024-03-31",
+    "observation_start_month": "2021-01",
+    "split_plan": [
+      {
+        "months": 18,
+        "split": "train"
+      },
+      {
+        "months": 2,
+        "split": "embargo"
+      },
+      {
+        "months": 6,
+        "split": "validation"
+      },
+      {
+        "months": 2,
+        "split": "embargo"
+      },
+      {
+        "months": 8,
+        "split": "test"
+      },
+      {
+        "months": 3,
+        "split": "followup"
+      }
+    ]
+  },
+  "eligible_rows": 31152,
+  "label_counts": {
+    "negative": 29613,
+    "null": 1119,
+    "positive": 836
+  },
+  "reference_date_range": {
+    "maximum": "2023-12-31",
+    "minimum": "2021-01-31"
+  },
+  "row_counts": {
+    "employee_month_features": 31568,
+    "employment_episodes": 2033,
+    "official_split_months": 39
+  },
+  "split_row_counts": {
+    "embargo": 4437,
+    "test": 11268,
+    "train": 9070,
+    "validation": 6793
+  }
+}

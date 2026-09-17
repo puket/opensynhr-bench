@@ -1,0 +1,16 @@
+{
+  "checked_file_count": 7,
+  "config_sha256_match": true,
+  "dataset_instance_id": "S01-mini-seed20260728",
+  "file_mismatches": {},
+  "file_sha256_match": true,
+  "manifest_sha256": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+  "metadata_match": true,
+  "metadata_mismatches": {},
+  "row_count_mismatches": {},
+  "row_counts_match": true,
+  "schema_valid": true,
+  "unexpected_files": [],
+  "unexpected_row_counts": [],
+  "verified": true
+}

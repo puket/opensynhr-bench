@@ -46,3 +46,6 @@ artifacts/
 secrets/
 configs/sealed_test/*.yaml
 configs/sealed_test/*.json
+
+# Personal IS documents (proposal originals) - never commit
+docs_ake/
