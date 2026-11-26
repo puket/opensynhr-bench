@@ -49,3 +49,7 @@ configs/sealed_test/*.json
 
 # Personal IS documents (proposal originals) - never commit
 docs_ake/
+
+# Experiment audit trail and report tables must be versioned (override *.csv above)
+!experiments/*.csv
+!reports/**/table_*.csv

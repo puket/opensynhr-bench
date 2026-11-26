@@ -1,0 +1,13 @@
+model,top_k,flagged,tp,precision_at_k,recall_at_k,lift
+decision_tree,5%,330,8,0.0242,0.0503,1.0019
+decision_tree,10%,659,19,0.0288,0.1195,1.1915
+decision_tree,20%,1316,31,0.0236,0.195,0.9735
+random_forest,5%,330,10,0.0303,0.0629,1.2523
+random_forest,10%,659,23,0.0349,0.1447,1.4424
+random_forest,20%,1316,48,0.0365,0.3019,1.5074
+histogram_gradient_boosting,5%,330,12,0.0364,0.0755,1.5028
+histogram_gradient_boosting,10%,659,18,0.0273,0.1132,1.1288
+histogram_gradient_boosting,20%,1316,41,0.0312,0.2579,1.2875
+xgboost,5%,330,14,0.0424,0.0881,1.7533
+xgboost,10%,659,24,0.0364,0.1509,1.5051
+xgboost,20%,1316,49,0.0372,0.3082,1.5388

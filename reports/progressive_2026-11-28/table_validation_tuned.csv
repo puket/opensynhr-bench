@@ -1,0 +1,5 @@
+model,cv_pr_auc,pr_auc,roc_auc,log_loss,brier,threshold,precision,recall,f1,flagged,true_positive,false_positive
+decision_tree,0.0242,0.0266,0.551,0.1402,0.024,0.01,0.0282,0.4906,0.0533,2767,78,2689
+random_forest,0.0289,0.0325,0.5806,0.1166,0.0237,0.02,0.0331,0.4088,0.0613,1962,65,1897
+histogram_gradient_boosting,0.0323,0.0291,0.5582,0.1192,0.0238,0.02,0.031,0.3836,0.0574,1966,61,1905
+xgboost,0.0287,0.033,0.5751,0.4014,0.1287,0.6,0.0499,0.1132,0.0692,361,18,343
