@@ -1,0 +1,12 @@
+feature,decision_tree,random_forest,histogram_gradient_boosting,xgboost
+available_history_days,0.3298,0.1487,0.7065,0.0991
+available_history_months,0.0396,0.157,0.0,0.0
+tenure_months,0.0,0.0429,0.0386,0.0789
+overtime_hours_1m,0.1811,0.1464,0.4564,0.0917
+overtime_hours_3m,0.0793,0.1486,0.668,0.1034
+overtime_hours_6m,0.3297,0.1949,0.4878,0.1138
+absence_days_1m,0.0,0.0158,0.0488,0.085
+absence_days_3m,0.0,0.0342,0.1179,0.0973
+absence_days_6m,0.0,0.0666,0.2165,0.1167
+shift_rotation_3m,0.0194,0.0209,0.022,0.1239
+months_since_promotion,0.0211,0.0241,0.0324,0.0901

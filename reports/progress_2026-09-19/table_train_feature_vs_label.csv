@@ -1,0 +1,12 @@
+feature,mean_label0,mean_label1,median_label0,median_label1,univariate_auc,direction,auc_strength,leakage_flag
+overtime_hours_3m,27.6499,33.7814,24.5,29.5,0.5904,higher→more attrition,0.5904,False
+overtime_hours_1m,10.4791,12.6168,9.5,12.5,0.5807,higher→more attrition,0.5807,False
+overtime_hours_6m,46.1377,53.5689,37.0,40.5,0.5493,higher→more attrition,0.5493,False
+available_history_days,183.057,158.3832,159.0,133.0,0.4621,higher→less attrition,0.5379,False
+available_history_months,6.0142,5.2036,5.2238,4.3696,0.4621,higher→less attrition,0.5379,False
+tenure_months,5.507,4.7246,5.0,4.0,0.4636,higher→less attrition,0.5364,False
+shift_rotation_3m,0.0204,0.0599,0.0,0.0,0.5198,higher→more attrition,0.5198,False
+absence_days_6m,1.9499,1.9102,1.0,1.0,0.486,higher→less attrition,0.514,False
+absence_days_1m,0.437,0.4551,0.0,0.0,0.5124,higher→more attrition,0.5124,False
+months_since_promotion,3.7093,3.9133,3.1869,2.7269,0.4971,higher→less attrition,0.5029,False
+absence_days_3m,1.1676,1.1617,1.0,1.0,0.5007,higher→more attrition,0.5007,False

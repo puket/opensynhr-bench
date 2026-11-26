@@ -1,0 +1,12 @@
+feature,train,validation,test
+available_history_days,0.0,0.0,0.0
+available_history_months,0.0,0.0,0.0
+tenure_months,0.0,0.0,0.0
+overtime_hours_1m,0.0,0.0,0.0
+overtime_hours_3m,0.0,0.0,0.0
+overtime_hours_6m,0.0,0.0,0.0
+absence_days_1m,0.0,0.0,0.0
+absence_days_3m,0.0,0.0,0.0
+absence_days_6m,0.0,0.0,0.0
+shift_rotation_3m,0.0,0.0,0.0
+months_since_promotion,96.59,89.41,84.78
