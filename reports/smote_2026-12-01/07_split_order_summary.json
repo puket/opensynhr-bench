@@ -1,0 +1,175 @@
+{
+  "run_utc": "2026-12-01T15:57:08+00:00",
+  "dataset": "S01-mini-seed20260728",
+  "seed": 20260729,
+  "benchmark_test_touched": false,
+  "pipeline_a": {
+    "name": "แบ่งชุดตาม official_split ก่อน แล้ว SMOTE เฉพาะชุดฝึก",
+    "compliant_with": [
+      "โครงร่าง 7.3.6",
+      "random_row_split_allowed: false"
+    ],
+    "train_rows_before": 8855,
+    "train_rows_after_smote": 17376,
+    "synthetic_rows_added": 8521,
+    "eval_rows": 6571,
+    "eval_positive_rate": 0.0242,
+    "synthetic_rows_in_eval": 0,
+    "results": [
+      {
+        "แบบจำลอง": "Decision Tree",
+        "ลำดับขั้นตอน": "ก. แบ่งก่อนแล้ว SMOTE",
+        "pr_auc": 0.03077,
+        "roc_auc": 0.57995,
+        "precision": 0.03389,
+        "recall": 0.60377,
+        "f1": 0.06417,
+        "mcc": 0.05489,
+        "balanced_accuracy": 0.58846,
+        "accuracy": 0.57389,
+        "brier": 0.02367,
+        "log_loss": 0.11718,
+        "threshold": 0.02
+      },
+      {
+        "แบบจำลอง": "Random Forest",
+        "ลำดับขั้นตอน": "ก. แบ่งก่อนแล้ว SMOTE",
+        "pr_auc": 0.03373,
+        "roc_auc": 0.60249,
+        "precision": 0.04599,
+        "recall": 0.24528,
+        "f1": 0.07746,
+        "mcc": 0.05459,
+        "balanced_accuracy": 0.55956,
+        "accuracy": 0.85862,
+        "brier": 0.02366,
+        "log_loss": 0.11922,
+        "threshold": 0.02
+      },
+      {
+        "แบบจำลอง": "HistGradientBoosting",
+        "ลำดับขั้นตอน": "ก. แบ่งก่อนแล้ว SMOTE",
+        "pr_auc": 0.03141,
+        "roc_auc": 0.58394,
+        "precision": 0.03597,
+        "recall": 0.28302,
+        "f1": 0.06383,
+        "mcc": 0.03716,
+        "balanced_accuracy": 0.54747,
+        "accuracy": 0.79912,
+        "brier": 0.02368,
+        "log_loss": 0.11757,
+        "threshold": 0.02
+      },
+      {
+        "แบบจำลอง": "XGBoost",
+        "ลำดับขั้นตอน": "ก. แบ่งก่อนแล้ว SMOTE",
+        "pr_auc": 0.03233,
+        "roc_auc": 0.58083,
+        "precision": 0.04156,
+        "recall": 0.2956,
+        "f1": 0.07287,
+        "mcc": 0.05151,
+        "balanced_accuracy": 0.56327,
+        "accuracy": 0.81799,
+        "brier": 0.0237,
+        "log_loss": 0.12483,
+        "threshold": 0.02
+      }
+    ]
+  },
+  "pipeline_b": {
+    "name": "ทิ้ง official_split รวมทุกแถวแล้ว SMOTE ก่อน จากนั้นสุ่มแบ่ง 70:30",
+    "violates": [
+      "โครงร่าง 7.3.6",
+      "random_row_split_allowed: false"
+    ],
+    "rows_before": 15426,
+    "rows_after_smote": 30200,
+    "synthetic_rows_added": 14774,
+    "eval_rows": 9060,
+    "eval_positive_rate": 0.5,
+    "synthetic_rows_in_eval": 4424,
+    "synthetic_share_of_eval": 0.4883,
+    "results": [
+      {
+        "แบบจำลอง": "Decision Tree",
+        "ลำดับขั้นตอน": "ข. SMOTE ก่อนแล้วแบ่ง",
+        "pr_auc": 0.70582,
+        "roc_auc": 0.74765,
+        "precision": 0.6096,
+        "recall": 0.92517,
+        "f1": 0.73494,
+        "mcc": 0.38882,
+        "balanced_accuracy": 0.67263,
+        "accuracy": 0.66634,
+        "brier": 0.18921,
+        "log_loss": 0.53458,
+        "threshold": 0.34
+      },
+      {
+        "แบบจำลอง": "Random Forest",
+        "ลำดับขั้นตอน": "ข. SMOTE ก่อนแล้วแบ่ง",
+        "pr_auc": 0.75243,
+        "roc_auc": 0.7779,
+        "precision": 0.61917,
+        "recall": 0.92274,
+        "f1": 0.74107,
+        "mcc": 0.40753,
+        "balanced_accuracy": 0.69305,
+        "accuracy": 0.67759,
+        "brier": 0.18926,
+        "log_loss": 0.55727,
+        "threshold": 0.4
+      },
+      {
+        "แบบจำลอง": "HistGradientBoosting",
+        "ลำดับขั้นตอน": "ข. SMOTE ก่อนแล้วแบ่ง",
+        "pr_auc": 0.93978,
+        "roc_auc": 0.93348,
+        "precision": 0.8036,
+        "recall": 0.89603,
+        "f1": 0.8473,
+        "mcc": 0.7098,
+        "balanced_accuracy": 0.8521,
+        "accuracy": 0.83852,
+        "brier": 0.09997,
+        "log_loss": 0.30861,
+        "threshold": 0.33
+      },
+      {
+        "แบบจำลอง": "XGBoost",
+        "ลำดับขั้นตอน": "ข. SMOTE ก่อนแล้วแบ่ง",
+        "pr_auc": 0.95249,
+        "roc_auc": 0.94575,
+        "precision": 0.83462,
+        "recall": 0.90574,
+        "f1": 0.86873,
+        "mcc": 0.75017,
+        "balanced_accuracy": 0.86965,
+        "accuracy": 0.86313,
+        "brier": 0.08787,
+        "log_loss": 0.27469,
+        "threshold": 0.35
+      }
+    ]
+  },
+  "leakage_distance": [
+    {
+      "ลำดับขั้นตอน": "ก. แบ่งก่อนแล้ว SMOTE",
+      "แถวในชุดวัดผล": 6571,
+      "ระยะมัธยฐาน": 0.55048,
+      "เปอร์เซ็นไทล์ที่ 10": 0.09179,
+      "แถวที่ระยะ < 0.01 (%)": 2.98,
+      "แถวที่ระยะ < 0.001 (%)": 2.92
+    },
+    {
+      "ลำดับขั้นตอน": "ข. SMOTE ก่อนแล้วแบ่ง",
+      "แถวในชุดวัดผล": 9060,
+      "ระยะมัธยฐาน": 0.09045,
+      "เปอร์เซ็นไทล์ที่ 10": 0.00574,
+      "แถวที่ระยะ < 0.01 (%)": 15.73,
+      "แถวที่ระยะ < 0.001 (%)": 3.91
+    }
+  ]
+}
