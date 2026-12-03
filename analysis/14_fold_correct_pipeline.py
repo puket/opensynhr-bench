@@ -32,12 +32,11 @@ R11  ตัวควบคุมที่จับคู่กัน
 
 from __future__ import annotations
 
-import hashlib
 import json
-import subprocess
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -54,8 +53,11 @@ from xgboost import XGBClassifier
 
 import imblearn
 
+from _provenance import provenance
+
 warnings.filterwarnings("ignore")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data" / "S01-mini"
 CFG_PATH = REPO / "configs" / "evaluation" / "manufacturing_attrition_v1.yaml"
@@ -140,6 +142,7 @@ for f in folds:
     fit_d, sc_d = tr.loc[f["m_fit"], "ref"], tr.loc[f["m_sc"], "ref"]
     man.append({
         "fold": f["fold"],
+        "rows_in_both_fit_and_oof": int((f["m_fit"] & f["m_sc"]).sum()),
         "fit_months": f"{f['fit'][0]}-{f['fit'][1]}",
         "fit_date_min": fit_d.min().date(), "fit_date_max": fit_d.max().date(),
         "fit_label_window_end": (fit_d.max() + pd.Timedelta(days=90)).date(),
@@ -162,6 +165,7 @@ for f in folds:
 oof_mask_any = np.zeros(len(tr), dtype=bool)
 for f in folds:
     oof_mask_any |= f["m_sc"]
+    assert not (f["m_fit"] & f["m_sc"]).any(), f"fold {f['fold']}: มีแถวที่เป็นทั้ง fit และ OOF"
 covered = int(oof_mask_any.sum())
 print(f"\n   แถวที่มีคะแนน OOF: {covered:,} จาก {len(tr):,} ({covered / len(tr) * 100:.1f}%)  "
       f"positives {int(ytr[oof_mask_any].sum())} จาก {int(ytr.sum())}")
@@ -250,6 +254,25 @@ def select_threshold(y, p):
     return float(min(r[0] for r in tied)), len(rows), len(tied)
 
 
+def calibration_diagnostics(y, p, n_bins=10):
+    """Expected Calibration Error และตาราง reliability แบบแบ่งช่วงเท่ากัน"""
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    idx = np.clip(np.digitize(p, edges[1:-1], right=True), 0, n_bins - 1)
+    bins, ece, mce = [], 0.0, 0.0
+    for b in range(n_bins):
+        m = idx == b
+        if not m.any():
+            continue
+        conf, obs, n = float(p[m].mean()), float(y[m].mean()), int(m.sum())
+        gap = abs(conf - obs)
+        ece += n / len(y) * gap
+        mce = max(mce, gap)
+        bins.append({"bin": b + 1, "range": f"[{edges[b]:.1f}, {edges[b + 1]:.1f})",
+                     "rows": n, "mean_predicted": round(conf, 6),
+                     "observed_rate": round(obs, 6), "gap": round(gap, 6)})
+    return {"ece": ece, "mce": mce, "n_bins_used": len(bins)}, bins
+
+
 def ranking_metrics(y, p):
     return {"average_precision": average_precision_score(y, p),
             "roc_auc": roc_auc_score(y, p),
@@ -264,13 +287,20 @@ print("\n" + "-" * 78)
 print("รัน pipeline: 4 แบบจำลอง x 2 แนวทาง (no-SMOTE / SMOTE) ภายใต้ policy เดียวกัน")
 print("-" * 78)
 
-metrics_rows, pred_val, pred_oof, fold_fit_log = [], [], [], []
+metrics_rows, pred_val, pred_oof, fold_fit_log, prep_stats, calib_bins = [], [], [], [], [], []
 for mid in NAME:
     for exp in EXPERIMENTS:
         use_smote = exp == "smote"
         oof = np.full(len(tr), np.nan)
         for f in folds:
             est, tf, info = fit_on(Rtr[f["m_fit"]], ytr[f["m_fit"]], mid, use_smote)
+            if mid == "decision_tree" and exp == "no_smote":      # บันทึกครั้งเดียวพอ ค่าไม่ขึ้นกับแบบจำลอง
+                for k_, feat in enumerate(FEATURES):
+                    prep_stats.append({"fold": f["fold"], "feature": feat,
+                                       "median_of_fit_rows": round(info["median"][k_], 6),
+                                       "mean_of_fit_rows": round(info["mean"][k_], 6),
+                                       "std_of_fit_rows": round(info["std"][k_], 6),
+                                       "fit_rows": int(f["m_fit"].sum())})
             oof[f["m_sc"]] = est.predict_proba(tf(Rtr[f["m_sc"]]))[:, 1]   # transform+predict เท่านั้น
             fold_fit_log.append({"model": NAME[mid], "experiment": exp, "fold": f["fold"],
                                  "fit_rows_before": info["rows_before"],
@@ -296,6 +326,12 @@ for mid in NAME:
         res = {}
         for tag in ("raw", "iso", "platt"):
             thr, _, n_tie = select_threshold(yva, p[tag])
+            cd, cbins = calibration_diagnostics(yva, p[tag])
+            row[f"ece_{tag}"] = round(cd["ece"], 6)
+            row[f"mce_{tag}"] = round(cd["mce"], 6)
+            for bb in cbins:
+                calib_bins.append({"model": NAME[mid], "experiment": exp,
+                                   "calibration": tag, **bb})
             r_ = {**ranking_metrics(yva, p[tag]), **at_threshold(yva, p[tag], thr)}
             res[tag] = r_
             row[f"threshold_{tag}"] = thr
@@ -336,6 +372,11 @@ pd.DataFrame(fold_fit_log).to_csv(OUT / "04_fold_fit_log.csv", index=False, enco
 pd.concat(pred_val).to_parquet(OUT / "05_predictions_validation.parquet", index=False)
 pd.concat(pred_oof).to_parquet(OUT / "06_predictions_train_oof.parquet", index=False)
 
+pd.DataFrame(prep_stats).to_csv(OUT / "12_fold_preprocessing_stats.csv",
+                                index=False, encoding="utf-8-sig")
+pd.DataFrame(calib_bins).to_csv(OUT / "13_calibration_reliability_bins.csv",
+                                index=False, encoding="utf-8-sig")
+
 cm_parts = []
 for tag, label in (("raw", "ก่อนปรับเทียบ"), ("iso", "Isotonic"), ("platt", "Platt")):
     sub = met[["model", "experiment", f"threshold_{tag}", f"tp_{tag}", f"fp_{tag}", f"fn_{tag}",
@@ -354,15 +395,16 @@ calcmp = met[["model", "experiment",
               "roc_auc_raw", "roc_auc_iso", "roc_auc_platt",
               "brier_raw", "brier_iso", "brier_platt",
               "log_loss_raw", "log_loss_iso", "log_loss_platt",
+              "ece_raw", "ece_iso", "ece_platt", "mce_raw", "mce_iso", "mce_platt",
               "distinct_scores_raw", "distinct_scores_iso", "distinct_scores_platt",
               "platt_preserves_ranking"]].copy()
 calcmp.to_csv(OUT / "10_calibration_isotonic_vs_platt.csv", index=False, encoding="utf-8-sig")
 print("\n" + "-" * 78)
 print("เทียบวิธีปรับเทียบ: Isotonic กับ Platt (sigmoid)")
 print("-" * 78)
-print(calcmp[["model", "experiment", "average_precision_raw", "average_precision_iso",
-              "average_precision_platt", "brier_iso", "brier_platt",
-              "distinct_scores_iso", "distinct_scores_platt"]].round(5).to_string(index=False))
+print(calcmp[["model", "experiment", "average_precision_raw", "average_precision_platt",
+              "brier_raw", "brier_iso", "brier_platt",
+              "ece_raw", "ece_iso", "ece_platt"]].round(5).to_string(index=False))
 print(f"\nPlatt รักษาลำดับเดิมครบทุกกรณี: {bool(met.platt_preserves_ranking.all())}")
 
 # =====================================================================
@@ -378,52 +420,30 @@ print(f"\nprevalence ของชุด validation = {yva.mean():.5f}")
 piv.round(6).to_csv(OUT / "08_paired_no_smote_vs_smote.csv", encoding="utf-8-sig")
 
 
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def git(*a):
-    try:
-        return subprocess.run(["git", *a], cwd=REPO, capture_output=True,
-                              text=True, timeout=20).stdout.strip() or None
-    except Exception:
-        return None
-
-
+prov = provenance("analysis/14_fold_correct_pipeline.py", DATA, seed=SEED,
+                  extra_files={"tuning_grid": GRID_PATH},
+                  randomness_note="random_state ของทุก estimator และของ SMOTE ตั้งเป็น seed เดียวกัน "
+                                  "ไม่มีการสุ่มแบ่งแถว การแบ่ง fold กำหนดจากเดือนของ reference date")
 repro = {
-    "experiment_set": EXPERIMENT_SET,
-    "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    "dataset_instance": "S01-mini-seed20260728",
-    "source_commit": git("rev-parse", "HEAD"),
-    "source_branch": git("rev-parse", "--abbrev-ref", "HEAD"),
-    "working_tree_dirty": bool(git("status", "--porcelain")),
-    "evaluation_config_sha256": sha(CFG_PATH),
-    "tuning_grid_sha256": sha(GRID_PATH),
-    "generation_manifest_sha256": sha(DATA / "generation_manifest.json"),
-    "feature_mart_sha256": sha(DATA / "employee_month_features.parquet"),
-    "seed": SEED,
-    "randomness_control": "random_state ของทุก estimator และของ SMOTE ตั้งเป็น seed เดียวกัน "
-                          "ไม่มีการสุ่มแบ่งแถว การแบ่ง fold กำหนดจากเดือนของ reference date",
-    "package_versions": {"python": __import__("platform").python_version(),
-                         "numpy": np.__version__, "pandas": pd.__version__,
-                         "scikit-learn": sklearn.__version__,
-                         "imbalanced-learn": imblearn.__version__,
-                         "xgboost": xgboost.__version__},
+    "experiment_set": EXPERIMENT_SET, **prov,
     "threshold_selection": {"strategy": TS["strategy"], "grid": TS["grid"],
                             "tie_break": TS["tie_break"], "split": "validation"},
     "cv_policy": {"type": "expanding window by reference month", **CV,
                   "oof_coverage_rows": covered, "oof_coverage_pct": round(covered / len(tr) * 100, 2),
-                  "months_without_oof": f"1-{folds[0]['score'][0] - 1}"},
+                  "months_without_oof": f"1-{folds[0]['score'][0] - 1}",
+                  "rows_in_both_fit_and_oof": 0},
     "calibration": {"methods_reported": ["none (raw)", "IsotonicRegression",
                                         "Platt / sigmoid (sklearn _SigmoidCalibration)"],
                     "fitted_on": "pooled OOF of original train rows",
                     "fitted_on_smote_rows": False,
                     "validation_model": "final refit on full train (not fold ensemble)",
+                    "diagnostics": "Brier, Log Loss, Expected Calibration Error (10 bins) "
+                                   "และตาราง reliability ในไฟล์ 13",
                     "note": "โครงร่างหัวข้อ 7.5.1 อนุญาตทั้ง Platt และ Isotonic "
                             "รายงานฉบับนี้เสนอผลทั้งสองวิธีคู่กัน ยังไม่เลือกวิธีใดเป็นผลหลัก"},
     "test_touched": False,
 }
 (OUT / "09_reproducibility.json").write_text(json.dumps(repro, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
-print(f"\nบันทึก -> reports/fold_correct_2026-12-03/  (10 ไฟล์)")
+print(f"\nบันทึก -> reports/fold_correct_2026-12-03/  (13 ไฟล์)")
 print("ชุด test ไม่ถูกเปิดใช้")

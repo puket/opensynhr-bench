@@ -29,6 +29,7 @@ import json
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -42,8 +43,11 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 
+from _provenance import provenance
+
 warnings.filterwarnings("ignore")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data" / "S01-mini"
 SRC14 = REPO / "reports" / "fold_correct_2026-12-03"
@@ -283,12 +287,19 @@ nn.to_csv(OUT / "04_nearest_neighbor_distance.csv", index=False, encoding="utf-8
 print(nn.to_string(index=False))
 
 summary = {
-    "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    **provenance("analysis/15_split_order_corrected.py", DATA, seed=SEED,
+                 randomness_note="random_state ของ SMOTE และของทุก estimator ตั้งเป็น seed เดียวกัน "
+                                 "ส่วนการสุ่มแบ่ง 70:30 ของแบบ ข ใช้ random_state เดียวกันเช่นกัน "
+                                 "จึงให้ผลเดิมทุกครั้ง"),
     "purpose": "ขั้นที่ 2 ของการแก้ตามข้อเสนอแนะ 2 ธ.ค. 2569 (R01, R08, R09) "
                "และคำนวณฝั่งแบบ ข ด้วยมาตรฐาน preprocessing เดียวกับที่แก้ตาม R05",
     "pipeline_a_source": "reports/fold_correct_2026-12-03/03_metrics_validation.csv (experiment = smote)",
     "pipeline_b_oof": "StratifiedKFold(5, shuffle=True) ซึ่งตรงกับกระบวนการ random split ที่กำลังสาธิต "
                       "มิใช่มาตรฐานที่งานวิจัยนี้ใช้",
+    "r09_origin_method": "imbalanced-learn คืนแถวต้นฉบับก่อนแล้วต่อท้ายด้วยแถวสังเคราะห์ "
+                         "สคริปต์จึงทำเครื่องหมายแถวที่ดัชนีตั้งแต่จำนวนแถวต้นฉบับขึ้นไปเป็นแถว SMOTE "
+                         "และตรวจยืนยันด้วย assert ว่าแถวช่วงต้นเท่ากับข้อมูลเดิมทุกค่า "
+                         "เครื่องหมายนี้ถูกพาไปพร้อมกับแถวตอนสุ่มแบ่ง จึงนับแยกตามชุดและคลาสได้",
     "r09_positive_smote_share_eval_b": round(share_pos, 2),
     "r09_original_positives_left_eval_b": int((pos_te & ~syn_te).sum()),
     "r08_caveat": "ความใกล้เคียงเป็นหลักฐานประกอบด้านความหนาแน่นของข้อมูล "

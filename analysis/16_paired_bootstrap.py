@@ -29,11 +29,15 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 
+from _provenance import provenance
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data" / "S01-mini"
 SRC = REPO / "reports" / "fold_correct_2026-12-03"
@@ -161,7 +165,10 @@ print(f"\nชุดฝึก: แถวคลาสบวก {len(tr_pos)} แ�
 print(f"        SMOTE เพิ่มแถวอีก {n_syn:,} แถว แต่จำนวนเหตุการณ์ยังเท่าเดิมที่ {n_ev_tr} เหตุการณ์")
 
 summary = {
-    "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    **provenance("analysis/16_paired_bootstrap.py", DATA, seed=SEED,
+                 extra_files={"predictions_validation": SRC / "05_predictions_validation.parquet"},
+                 randomness_note="การสุ่ม episode ใช้ numpy default_rng(seed) ชุดเดียว "
+                                 "และใช้ดัชนีชุดเดียวกันกับทั้งสองแขนในทุกรอบ จึงเป็นการเทียบแบบจับคู่"),
     "addresses": "R11 หัวข้อ การประเมินความไม่แน่นอน (เอกสารข้อเสนอแนะ 2 ธ.ค. 2569 หน้า 9)",
     "method": {
         "type": "paired cluster bootstrap",
