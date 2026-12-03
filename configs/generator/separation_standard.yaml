@@ -1,0 +1,75 @@
+# แก้จาก separation_mini.yaml เฉพาะพารามิเตอร์ขนาดและช่วงเวลา
+# พารามิเตอร์พฤติกรรมทุกตัวคงเดิมเพื่อให้เทียบกับ mini ได้อย่างเป็นธรรม
+seed: 20260731
+observation_end_date: 2025-03-31
+attendance_lookback_days: 90
+late_recording_probability: 0.08
+late_recording_min_days: 1
+late_recording_max_days: 5
+
+non_contract_type_weights:
+  VOLUNTARY_RESIGNATION: 0.56
+  TERMINATION_EMPLOYER: 0.15
+  RETIREMENT: 0.04
+  INTERNAL_TRANSFER: 0.08
+  DEATH: 0.01
+  MUTUAL_SEPARATION: 0.06
+  ABANDONMENT: 0.06
+  OTHER_NON_TARGET: 0.04
+
+voluntary_notice_days:
+  7: 0.10
+  14: 0.30
+  30: 0.42
+  45: 0.10
+  60: 0.08
+
+other_notice_probabilities:
+  TERMINATION_EMPLOYER: 0.20
+  RETIREMENT: 0.90
+  INTERNAL_TRANSFER: 0.10
+  DEATH: 0.00
+  MUTUAL_SEPARATION: 0.75
+  ABANDONMENT: 0.00
+  OTHER_NON_TARGET: 0.10
+
+reason_weights:
+  VOLUNTARY_RESIGNATION:
+    VOL_PERSONAL: 0.16
+    VOL_NEW_JOB: 0.22
+    VOL_RELOCATION: 0.08
+    VOL_EDUCATION: 0.06
+    VOL_FAMILY: 0.12
+    VOL_COMPENSATION: 0.12
+    VOL_CAREER_GROWTH: 0.14
+    VOL_WORK_SCHEDULE: 0.07
+    VOL_OTHER: 0.03
+  TERMINATION_EMPLOYER:
+    TERM_PERFORMANCE: 0.35
+    TERM_MISCONDUCT: 0.18
+    TERM_RESTRUCTURE: 0.20
+    TERM_ATTENDANCE: 0.27
+  RETIREMENT:
+    RETIREMENT_STANDARD: 0.80
+    RETIREMENT_EARLY: 0.20
+  CONTRACT_END:
+    CONTRACT_COMPLETED: 1.00
+  INTERNAL_TRANSFER:
+    INTERNAL_BOUNDARY_TRANSFER: 1.00
+  DEATH:
+    DEATH_REPORTED: 1.00
+  MUTUAL_SEPARATION:
+    MUTUAL_AGREEMENT: 1.00
+  ABANDONMENT:
+    JOB_ABANDONMENT: 1.00
+  OTHER_NON_TARGET:
+    OTHER_DOCUMENTED: 1.00
+
+attendance_effects:
+  voluntary_absence: 1.20
+  voluntary_late: 0.80
+  voluntary_overtime: 0.65
+  termination_absence: 2.60
+  termination_late: 1.40
+  abandonment_absence: 3.20
+  abandonment_late: 1.10

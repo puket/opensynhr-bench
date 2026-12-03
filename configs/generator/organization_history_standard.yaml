@@ -1,0 +1,64 @@
+# แก้จาก organization_history_mini.yaml เฉพาะพารามิเตอร์ขนาดและช่วงเวลา
+# พารามิเตอร์พฤติกรรมทุกตัวคงเดิมเพื่อให้เทียบกับ mini ได้อย่างเป็นธรรม
+seed: 20260729
+observation_end_date: 2025-03-31
+annual_change_rate: 0.80
+maximum_records_per_episode: 5
+minimum_days_between_changes: 90
+late_recording_probability: 0.12
+late_recording_min_days: 1
+late_recording_max_days: 21
+supervisors_per_department: 12
+
+direct_departments:
+  - MFG
+  - QA
+  - WHS
+
+indirect_departments:
+  - ENG
+  - SCM
+  - HR
+  - FIN
+  - IT
+  - SALES
+  - ADMIN
+
+production_lines:
+  - L01
+  - L02
+  - L03
+  - L04
+  - L05
+  - L06
+
+direct_shifts:
+  - SHIFT_A
+  - SHIFT_B
+  - SHIFT_C
+
+indirect_shifts:
+  - DAY
+
+job_levels:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J5
+
+salary_bands:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+
+change_weights:
+  department_transfer: 0.20
+  promotion: 0.15
+  salary_adjustment: 0.20
+  shift_change: 0.15
+  supervisor_change: 0.20
+  line_transfer: 0.10

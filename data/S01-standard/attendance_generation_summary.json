@@ -1,0 +1,52 @@
+{
+  "absence_rate": 0.020160068949243902,
+  "absence_rows": 203597,
+  "config": {
+    "absence_code_weights": {
+      "ABSENT": 0.15,
+      "OTHER": 0.05,
+      "PERSONAL": 0.25,
+      "SICK": 0.45,
+      "UNPAID": 0.1
+    },
+    "absence_probability_direct": 0.022,
+    "absence_probability_indirect": 0.014,
+    "behavior_propensity_sigma": 0.3,
+    "direct_saturday_hours": 8.0,
+    "direct_saturday_probability": 0.3,
+    "early_leave_probability_direct": 0.025,
+    "early_leave_probability_indirect": 0.018,
+    "high_demand_months": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "high_demand_overtime_multiplier": 1.35,
+    "late_probability_direct": 0.075,
+    "late_probability_indirect": 0.04,
+    "late_recording_max_days": 3,
+    "late_recording_min_days": 1,
+    "late_recording_probability": 0.06,
+    "maximum_early_leave_minutes": 240,
+    "maximum_late_minutes": 120,
+    "maximum_overtime_hours": 4.0,
+    "mean_early_leave_minutes": 35.0,
+    "mean_late_minutes": 12.0,
+    "observation_end_date": "2025-03-31",
+    "overtime_probability_direct": 0.42,
+    "overtime_probability_indirect": 0.16,
+    "seed": 20260730,
+    "weekday_scheduled_hours": 8.0
+  },
+  "early_leave_rows": 234287,
+  "late_recorded_rows": 605254,
+  "late_rows": 652709,
+  "overtime_hours_total": 5033715.5,
+  "overtime_rows": 3820714,
+  "row_counts": {
+    "attendance_daily": 10099023,
+    "employment_episodes": 20395
+  },
+  "scheduled_hours_total": 80792184.0
+}

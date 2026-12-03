@@ -1,0 +1,27 @@
+# แก้จาก feature_mart_mini.yaml เฉพาะพารามิเตอร์ขนาดและช่วงเวลา
+# พารามิเตอร์พฤติกรรมทุกตัวคงเดิมเพื่อให้เทียบกับ mini ได้อย่างเป็นธรรม
+observation_start_month: 2021-01
+observation_end_date: 2025-03-31
+horizon_days: 90
+average_month_days: 30.4375
+
+job_level_order:
+  - J1
+  - J2
+  - J3
+  - J4
+  - J5
+
+split_plan:
+  - split: train
+    months: 24
+  - split: embargo
+    months: 2
+  - split: validation
+    months: 8
+  - split: embargo
+    months: 2
+  - split: test
+    months: 12
+  - split: followup
+    months: 3

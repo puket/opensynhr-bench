@@ -1,0 +1,29 @@
+{
+  "benchmark_version": "0.1.0",
+  "config_sha256": "f8539b63497e92728bbc49dc00ddd5c5eca98aad1d8d4091bab6ccb208d1144f",
+  "created_at": "2026-07-29T00:00:00Z",
+  "dataset_instance_id": "S01-standard-seed20260728",
+  "edition": "standard",
+  "file_sha256": {
+    "attendance_daily.parquet": "911cb4e4c2221700043b1a0bbcae77d70c804a1b1743da155111f00566adddfd",
+    "employee_master.parquet": "72bbd0433816f440ea1f4b796df584d604dceba10230df92aaec7c99daacf416",
+    "employee_month_features.parquet": "84cdd06ed1ff2af025804cba98069c96db7f598628706695e33a38be0f6311e8",
+    "employment_episode.parquet": "ac71f3636628a010a45bb49275d1ecc485b8366363d35465af9d4e00320e2d0c",
+    "official_splits.parquet": "e3d273e7c02524b4d171302f6a318e2eff4b70e42cac39ee0bf7e88d158b4cc8",
+    "organization_history.parquet": "6c9c98bcd78bf50135c62238f310e0e98a95b0a2af6dd6da7e0b4575a5fbd726",
+    "separation_events.parquet": "14a0e94170e48b346e293d9bc722eb487d8ec6873da49acf313570bb2b0bfa97"
+  },
+  "generator_version": "0.1.0",
+  "notice_buffer_days": 0,
+  "row_counts": {
+    "attendance_daily": 10099023,
+    "employee_master": 20000,
+    "employee_month_features": 411767,
+    "employment_episode": 20395,
+    "official_splits": 51,
+    "organization_history": 47017,
+    "separation_events": 7095
+  },
+  "scenario_id": "S01",
+  "seed": 20260728
+}

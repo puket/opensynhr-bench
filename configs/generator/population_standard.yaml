@@ -1,0 +1,20 @@
+# แก้จาก population_mini.yaml เฉพาะพารามิเตอร์ขนาดและช่วงเวลา
+# พารามิเตอร์พฤติกรรมทุกตัวคงเดิมเพื่อให้เทียบกับ mini ได้อย่างเป็นธรรม
+population_size: 20000
+history_start_date: 2021-01-01
+observation_end_date: 2025-03-31
+seed: 20260728
+minimum_hire_age: 18
+maximum_hire_age: 55
+minimum_episode_days: 90
+episode_end_probability: 0.35
+rehire_probability: 0.08
+maximum_episodes_per_person: 2
+rehire_gap_min_days: 30
+rehire_gap_max_days: 365
+fixed_term_probability: 0.25
+direct_labor_probability: 0.65
+fixed_term_days:
+  - 180
+  - 365
+  - 730

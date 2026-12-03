@@ -1,0 +1,106 @@
+{
+  "competing_events": 2716,
+  "config": {
+    "attendance_effects": {
+      "abandonment_absence": 3.2,
+      "abandonment_late": 1.1,
+      "termination_absence": 2.6,
+      "termination_late": 1.4,
+      "voluntary_absence": 1.2,
+      "voluntary_late": 0.8,
+      "voluntary_overtime": 0.65
+    },
+    "attendance_lookback_days": 90,
+    "late_recording_max_days": 5,
+    "late_recording_min_days": 1,
+    "late_recording_probability": 0.08,
+    "non_contract_type_weights": {
+      "ABANDONMENT": 0.06,
+      "DEATH": 0.01,
+      "INTERNAL_TRANSFER": 0.08,
+      "MUTUAL_SEPARATION": 0.06,
+      "OTHER_NON_TARGET": 0.04,
+      "RETIREMENT": 0.04,
+      "TERMINATION_EMPLOYER": 0.15,
+      "VOLUNTARY_RESIGNATION": 0.56
+    },
+    "observation_end_date": "2025-03-31",
+    "other_notice_probabilities": {
+      "ABANDONMENT": 0.0,
+      "DEATH": 0.0,
+      "INTERNAL_TRANSFER": 0.1,
+      "MUTUAL_SEPARATION": 0.75,
+      "OTHER_NON_TARGET": 0.1,
+      "RETIREMENT": 0.9,
+      "TERMINATION_EMPLOYER": 0.2
+    },
+    "reason_weights": {
+      "ABANDONMENT": {
+        "JOB_ABANDONMENT": 1.0
+      },
+      "CONTRACT_END": {
+        "CONTRACT_COMPLETED": 1.0
+      },
+      "DEATH": {
+        "DEATH_REPORTED": 1.0
+      },
+      "INTERNAL_TRANSFER": {
+        "INTERNAL_BOUNDARY_TRANSFER": 1.0
+      },
+      "MUTUAL_SEPARATION": {
+        "MUTUAL_AGREEMENT": 1.0
+      },
+      "OTHER_NON_TARGET": {
+        "OTHER_DOCUMENTED": 1.0
+      },
+      "RETIREMENT": {
+        "RETIREMENT_EARLY": 0.2,
+        "RETIREMENT_STANDARD": 0.8
+      },
+      "TERMINATION_EMPLOYER": {
+        "TERM_ATTENDANCE": 0.27,
+        "TERM_MISCONDUCT": 0.18,
+        "TERM_PERFORMANCE": 0.35,
+        "TERM_RESTRUCTURE": 0.2
+      },
+      "VOLUNTARY_RESIGNATION": {
+        "VOL_CAREER_GROWTH": 0.14,
+        "VOL_COMPENSATION": 0.12,
+        "VOL_EDUCATION": 0.06,
+        "VOL_FAMILY": 0.12,
+        "VOL_NEW_JOB": 0.22,
+        "VOL_OTHER": 0.03,
+        "VOL_PERSONAL": 0.16,
+        "VOL_RELOCATION": 0.08,
+        "VOL_WORK_SCHEDULE": 0.07
+      }
+    },
+    "seed": 20260731,
+    "voluntary_notice_days": {
+      "14": 0.3,
+      "30": 0.42,
+      "45": 0.1,
+      "60": 0.08,
+      "7": 0.1
+    }
+  },
+  "events_with_notice": 5056,
+  "late_recorded_events": 575,
+  "row_counts": {
+    "censored_open_episodes": 13300,
+    "closed_episodes": 7095,
+    "separation_events": 7095
+  },
+  "separation_type_counts": {
+    "ABANDONMENT": 375,
+    "CONTRACT_END": 12,
+    "DEATH": 58,
+    "INTERNAL_TRANSFER": 478,
+    "MUTUAL_SEPARATION": 346,
+    "OTHER_NON_TARGET": 235,
+    "RETIREMENT": 223,
+    "TERMINATION_EMPLOYER": 989,
+    "VOLUNTARY_RESIGNATION": 4379
+  },
+  "target_events": 4379
+}
