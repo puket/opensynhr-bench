@@ -1,10 +1,10 @@
 {
   "experiment_set": "E2026-12-03",
-  "run_utc": "2026-12-03T10:35:52+00:00",
+  "run_utc": "2026-12-03T10:42:44+00:00",
   "dataset_instance": "S01-mini-seed20260728",
-  "source_commit": "3405340ba008deade234a33186de4c2b2bfc15df",
+  "source_commit": "59339aef7de9a806f5ec0973861ca33516268027",
   "source_branch": "is/progress-2026-09-19",
-  "working_tree_dirty": true,
+  "working_tree_dirty": false,
   "evaluation_config_sha256": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
   "tuning_grid_sha256": "abe7b58f23ea4088cfaa002a5122e256b6b96d7151b9a52dfe52454121a044c7",
   "generation_manifest_sha256": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",

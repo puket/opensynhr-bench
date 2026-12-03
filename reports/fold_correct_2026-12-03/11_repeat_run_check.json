@@ -1,0 +1,48 @@
+{
+  "check": "เปรียบเทียบผลการรันซ้ำ (R12)",
+  "method": "รันสคริปต์เดิมสองครั้งบนเครื่องและ environment เดียวกัน แล้วเทียบไฟล์ผลลัพธ์ทุกไฟล์ทีละไบต์",
+  "run_1": {
+    "utc": "2026-12-03T10:35:52+00:00",
+    "source_commit": "3405340ba008deade234a33186de4c2b2bfc15df",
+    "working_tree_dirty": true
+  },
+  "run_2": {
+    "utc": "2026-12-03T10:42:44+00:00",
+    "source_commit": "59339aef7de9a806f5ec0973861ca33516268027",
+    "working_tree_dirty": false
+  },
+  "files_compared": 10,
+  "files_byte_identical": [
+    "01_fold_manifest.csv",
+    "02_fold_row_ids.csv",
+    "03_metrics_validation.csv",
+    "04_fold_fit_log.csv",
+    "05_predictions_validation.parquet",
+    "06_predictions_train_oof.parquet",
+    "07_confusion_matrix_validation.csv",
+    "08_paired_no_smote_vs_smote.csv",
+    "10_calibration_isotonic_vs_platt.csv"
+  ],
+  "files_differing": [
+    "09_reproducibility.json"
+  ],
+  "differing_fields_only": [
+    "run_utc",
+    "source_commit",
+    "working_tree_dirty"
+  ],
+  "conclusion": "ไฟล์ผลลัพธ์ทุกไฟล์ตรงกันทุกไบต์ ต่างเฉพาะบันทึกเวลาและ commit ในไฟล์ reproducibility เท่านั้น",
+  "scope_note": "ยืนยันเฉพาะการรันซ้ำบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี",
+  "sha256_after_run_2": {
+    "01_fold_manifest.csv": "f8f26db104c8bfd4652dcdc9af6ef785973a5c2107d48fed14099a2a22e80d2b",
+    "02_fold_row_ids.csv": "1d779372259fca408d6fef0b72874e790c64b43558f1b03ecaebf143a4ecc3c0",
+    "03_metrics_validation.csv": "1d1505353821c98cd574c7d9d9667adae377ce7f3060c7cd3dc60120f416a123",
+    "04_fold_fit_log.csv": "3c596250c41392471b3eec81a1636edc6a29b5f1677312cf355b5578c1b95adb",
+    "05_predictions_validation.parquet": "39f81732bc476a5d74e11e56cc012e31e3cc5a288c67ae73e2960e87e7aa0432",
+    "06_predictions_train_oof.parquet": "a4d2eb5f17463352920cd3fc6b70a379c464746cc80f53cfd47eb4adc20442f8",
+    "07_confusion_matrix_validation.csv": "ba0f7014485b8c11881721bed455772bed6b291d3e9d73e7b3e57ffba262bb37",
+    "08_paired_no_smote_vs_smote.csv": "5b36ff1fde49b8cde3aee2e9f276e488cc94f10d9a92ca99cbd44f260e04e48b",
+    "09_reproducibility.json": "f32bec336e6ffafba1cd437b786751b7035aff30d21b121f38dc9293026f4f60",
+    "10_calibration_isotonic_vs_platt.csv": "fc31b9583249ea492cb2e61e4230eae3774dbe019ee81fc18ed44140150fa304"
+  }
+}
