@@ -61,7 +61,12 @@ def provenance(script: str, dataset_dir: Path, *, seed: int,
         "dataset_instance": dataset_dir.name,
         "source_commit": _git("rev-parse", "HEAD"),
         "source_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "working_tree_dirty": bool(_git("status", "--porcelain")),
+        # ตรวจเฉพาะไฟล์ต้นทาง เพราะการรันสคริปต์ย่อมเขียนทับไฟล์ผลลัพธ์ใน reports/ เสมอ
+        # จึงไม่อาจใช้สถานะของทั้ง working tree เป็นตัวบอกว่าโค้ดที่รันตรงกับ commit หรือไม่
+        "source_dirty": bool(_git("status", "--porcelain", "--",
+                                  "analysis", "configs", "src", "pyproject.toml")),
+        "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml "
+                             "(ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
         "sha256": {k: _sha256(v) for k, v in files.items()},
         "seed": seed,
         "randomness_control": randomness_note or
