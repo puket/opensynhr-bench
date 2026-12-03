@@ -1,0 +1,5 @@
+﻿model,no_smote,smote,ส่วนต่าง
+Decision Tree,0.026601,0.030243,0.003642
+HistGradientBoosting,0.029128,0.032955,0.003827
+Random Forest,0.03224,0.035222,0.002982
+XGBoost,0.032254,0.034824,0.00257

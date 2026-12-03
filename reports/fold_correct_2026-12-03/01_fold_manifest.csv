@@ -1,0 +1,4 @@
+﻿fold,fit_months,fit_date_min,fit_date_max,fit_label_window_end,embargo_months,oof_months,oof_date_min,oof_date_max,fit_rows,fit_pos,fit_episodes,oof_rows,oof_pos,oof_episodes,gap_days_fit_end_to_oof_start
+1,1-6,2021-01-31,2021-06-30,2021-09-28,7-9,10-12,2021-10-31,2021-12-31,1214,23,346,1731,45,652,123
+2,1-9,2021-01-31,2021-09-30,2021-12-29,10-12,13-15,2022-01-31,2022-03-31,2533,43,518,2116,36,756,123
+3,1-12,2021-01-31,2021-12-31,2022-03-31,13-15,16-18,2022-04-30,2022-06-30,4264,88,684,2475,43,899,120

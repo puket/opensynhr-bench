@@ -1,0 +1,57 @@
+{
+  "experiment_set": "E2026-12-03",
+  "run_utc": "2026-12-03T10:35:52+00:00",
+  "dataset_instance": "S01-mini-seed20260728",
+  "source_commit": "3405340ba008deade234a33186de4c2b2bfc15df",
+  "source_branch": "is/progress-2026-09-19",
+  "working_tree_dirty": true,
+  "evaluation_config_sha256": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+  "tuning_grid_sha256": "abe7b58f23ea4088cfaa002a5122e256b6b96d7151b9a52dfe52454121a044c7",
+  "generation_manifest_sha256": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+  "feature_mart_sha256": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+  "seed": 20260729,
+  "randomness_control": "random_state ของทุก estimator และของ SMOTE ตั้งเป็น seed เดียวกัน ไม่มีการสุ่มแบ่งแถว การแบ่ง fold กำหนดจากเดือนของ reference date",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "threshold_selection": {
+    "strategy": "maximize_f1_on_fixed_grid",
+    "grid": {
+      "minimum": 0.01,
+      "maximum": 0.99,
+      "step": 0.01
+    },
+    "tie_break": [
+      "higher_precision",
+      "lower_threshold"
+    ],
+    "split": "validation"
+  },
+  "cv_policy": {
+    "type": "expanding window by reference month",
+    "n_folds": 3,
+    "scoring_months_per_fold": 3,
+    "embargo_months": 3,
+    "min_fit_months": 6,
+    "oof_coverage_rows": 6322,
+    "oof_coverage_pct": 71.39,
+    "months_without_oof": "1-9"
+  },
+  "calibration": {
+    "methods_reported": [
+      "none (raw)",
+      "IsotonicRegression",
+      "Platt / sigmoid (sklearn _SigmoidCalibration)"
+    ],
+    "fitted_on": "pooled OOF of original train rows",
+    "fitted_on_smote_rows": false,
+    "validation_model": "final refit on full train (not fold ensemble)",
+    "note": "โครงร่างหัวข้อ 7.5.1 อนุญาตทั้ง Platt และ Isotonic รายงานฉบับนี้เสนอผลทั้งสองวิธีคู่กัน ยังไม่เลือกวิธีใดเป็นผลหลัก"
+  },
+  "test_touched": false
+}

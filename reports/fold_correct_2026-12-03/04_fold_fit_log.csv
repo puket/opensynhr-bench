@@ -1,0 +1,25 @@
+﻿model,experiment,fold,fit_rows_before,fit_rows_after_resample,oof_rows_scored
+Decision Tree,no_smote,1,1214,1214,1731
+Decision Tree,no_smote,2,2533,2533,2116
+Decision Tree,no_smote,3,4264,4264,2475
+Decision Tree,smote,1,1214,2382,1731
+Decision Tree,smote,2,2533,4980,2116
+Decision Tree,smote,3,4264,8352,2475
+Random Forest,no_smote,1,1214,1214,1731
+Random Forest,no_smote,2,2533,2533,2116
+Random Forest,no_smote,3,4264,4264,2475
+Random Forest,smote,1,1214,2382,1731
+Random Forest,smote,2,2533,4980,2116
+Random Forest,smote,3,4264,8352,2475
+HistGradientBoosting,no_smote,1,1214,1214,1731
+HistGradientBoosting,no_smote,2,2533,2533,2116
+HistGradientBoosting,no_smote,3,4264,4264,2475
+HistGradientBoosting,smote,1,1214,2382,1731
+HistGradientBoosting,smote,2,2533,4980,2116
+HistGradientBoosting,smote,3,4264,8352,2475
+XGBoost,no_smote,1,1214,1214,1731
+XGBoost,no_smote,2,2533,2533,2116
+XGBoost,no_smote,3,4264,4264,2475
+XGBoost,smote,1,1214,2382,1731
+XGBoost,smote,2,2533,4980,2116
+XGBoost,smote,3,4264,8352,2475
