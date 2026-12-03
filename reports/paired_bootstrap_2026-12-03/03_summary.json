@@ -1,5 +1,29 @@
 {
-  "run_utc": "2026-12-03T14:51:09+00:00",
+  "script": "analysis/16_paired_bootstrap.py",
+  "run_utc": "2026-12-03T15:26:08+00:00",
+  "dataset_instance": "S01-mini",
+  "source_commit": "dde36d19f7f9d2eeea553c5bc840216ceba7116c",
+  "source_branch": "is/progress-2026-09-19",
+  "source_dirty": false,
+  "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+  "sha256": {
+    "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+    "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+    "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+    "predictions_validation": "39f81732bc476a5d74e11e56cc012e31e3cc5a288c67ae73e2960e87e7aa0432"
+  },
+  "seed": 20260729,
+  "randomness_control": "การสุ่ม episode ใช้ numpy default_rng(seed) ชุดเดียว และใช้ดัชนีชุดเดียวกันกับทั้งสองแขนในทุกรอบ จึงเป็นการเทียบแบบจับคู่",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "platform": "Windows 11",
+  "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี",
   "addresses": "R11 หัวข้อ การประเมินความไม่แน่นอน (เอกสารข้อเสนอแนะ 2 ธ.ค. 2569 หน้า 9)",
   "method": {
     "type": "paired cluster bootstrap",

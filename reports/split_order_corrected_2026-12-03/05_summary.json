@@ -1,8 +1,32 @@
 {
-  "run_utc": "2026-12-03T10:47:51+00:00",
+  "script": "analysis/15_split_order_corrected.py",
+  "run_utc": "2026-12-03T15:25:37+00:00",
+  "dataset_instance": "S01-mini",
+  "source_commit": "dde36d19f7f9d2eeea553c5bc840216ceba7116c",
+  "source_branch": "is/progress-2026-09-19",
+  "source_dirty": false,
+  "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+  "sha256": {
+    "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+    "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+    "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e"
+  },
+  "seed": 20260729,
+  "randomness_control": "random_state ของ SMOTE และของทุก estimator ตั้งเป็น seed เดียวกัน ส่วนการสุ่มแบ่ง 70:30 ของแบบ ข ใช้ random_state เดียวกันเช่นกัน จึงให้ผลเดิมทุกครั้ง",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "platform": "Windows 11",
+  "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี",
   "purpose": "ขั้นที่ 2 ของการแก้ตามข้อเสนอแนะ 2 ธ.ค. 2569 (R01, R08, R09) และคำนวณฝั่งแบบ ข ด้วยมาตรฐาน preprocessing เดียวกับที่แก้ตาม R05",
   "pipeline_a_source": "reports/fold_correct_2026-12-03/03_metrics_validation.csv (experiment = smote)",
   "pipeline_b_oof": "StratifiedKFold(5, shuffle=True) ซึ่งตรงกับกระบวนการ random split ที่กำลังสาธิต มิใช่มาตรฐานที่งานวิจัยนี้ใช้",
+  "r09_origin_method": "imbalanced-learn คืนแถวต้นฉบับก่อนแล้วต่อท้ายด้วยแถวสังเคราะห์ สคริปต์จึงทำเครื่องหมายแถวที่ดัชนีตั้งแต่จำนวนแถวต้นฉบับขึ้นไปเป็นแถว SMOTE และตรวจยืนยันด้วย assert ว่าแถวช่วงต้นเท่ากับข้อมูลเดิมทุกค่า เครื่องหมายนี้ถูกพาไปพร้อมกับแถวตอนสุ่มแบ่ง จึงนับแยกตามชุดและคลาสได้",
   "r09_positive_smote_share_eval_b": 97.66,
   "r09_original_positives_left_eval_b": 106,
   "r08_caveat": "ความใกล้เคียงเป็นหลักฐานประกอบด้านความหนาแน่นของข้อมูล มิใช่การทดสอบความเป็นอิสระหรืออัตราการเกิด leakage",

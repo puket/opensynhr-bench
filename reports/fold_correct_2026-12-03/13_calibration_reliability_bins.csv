@@ -1,0 +1,57 @@
+﻿model,experiment,calibration,bin,range,rows,mean_predicted,observed_rate,gap
+Decision Tree,no_smote,raw,1,"[0.0, 0.1)",6571,0.015683,0.024197,0.008514
+Decision Tree,no_smote,iso,1,"[0.0, 0.1)",6571,0.017916,0.024197,0.006282
+Decision Tree,no_smote,platt,1,"[0.0, 0.1)",6571,0.019284,0.024197,0.004913
+Decision Tree,smote,raw,1,"[0.0, 0.1)",3123,0.0031,0.01633,0.013231
+Decision Tree,smote,raw,2,"[0.1, 0.2)",224,0.122316,0.026786,0.095531
+Decision Tree,smote,raw,3,"[0.2, 0.3)",386,0.239761,0.023316,0.216445
+Decision Tree,smote,raw,4,"[0.3, 0.4)",241,0.31,0.020747,0.289253
+Decision Tree,smote,raw,6,"[0.5, 0.6)",2387,0.552886,0.03561,0.517276
+Decision Tree,smote,raw,7,"[0.6, 0.7)",136,0.64472,0.022059,0.622662
+Decision Tree,smote,raw,8,"[0.7, 0.8)",23,0.736842,0.0,0.736842
+Decision Tree,smote,raw,9,"[0.8, 0.9)",34,0.84,0.0,0.84
+Decision Tree,smote,raw,10,"[0.9, 1.0)",17,0.97191,0.0,0.97191
+Decision Tree,smote,iso,1,"[0.0, 0.1)",6571,0.0187,0.024197,0.005497
+Decision Tree,smote,platt,1,"[0.0, 0.1)",6571,0.019273,0.024197,0.004924
+Random Forest,no_smote,raw,1,"[0.0, 0.1)",6571,0.015808,0.024197,0.008389
+Random Forest,no_smote,iso,1,"[0.0, 0.1)",6566,0.017949,0.024216,0.006266
+Random Forest,no_smote,iso,5,"[0.4, 0.5)",5,0.5,0.0,0.5
+Random Forest,no_smote,platt,1,"[0.0, 0.1)",6571,0.018246,0.024197,0.005951
+Random Forest,smote,raw,1,"[0.0, 0.1)",1554,0.077916,0.021879,0.056037
+Random Forest,smote,raw,2,"[0.1, 0.2)",1481,0.137098,0.011479,0.12562
+Random Forest,smote,raw,3,"[0.2, 0.3)",344,0.238517,0.008721,0.229796
+Random Forest,smote,raw,4,"[0.3, 0.4)",376,0.349854,0.018617,0.331237
+Random Forest,smote,raw,5,"[0.4, 0.5)",631,0.464455,0.020602,0.443853
+Random Forest,smote,raw,6,"[0.5, 0.6)",1885,0.538338,0.036074,0.502264
+Random Forest,smote,raw,7,"[0.6, 0.7)",300,0.621496,0.056667,0.564829
+Random Forest,smote,iso,1,"[0.0, 0.1)",6571,0.020332,0.024197,0.003866
+Random Forest,smote,platt,1,"[0.0, 0.1)",6571,0.019405,0.024197,0.004793
+HistGradientBoosting,no_smote,raw,1,"[0.0, 0.1)",6539,0.015975,0.024316,0.008341
+HistGradientBoosting,no_smote,raw,2,"[0.1, 0.2)",32,0.120422,0.0,0.120422
+HistGradientBoosting,no_smote,iso,1,"[0.0, 0.1)",6571,0.018978,0.024197,0.005219
+HistGradientBoosting,no_smote,platt,1,"[0.0, 0.1)",6571,0.019273,0.024197,0.004924
+HistGradientBoosting,smote,raw,1,"[0.0, 0.1)",1484,0.08671,0.022911,0.063799
+HistGradientBoosting,smote,raw,2,"[0.1, 0.2)",1771,0.13975,0.011293,0.128457
+HistGradientBoosting,smote,raw,3,"[0.2, 0.3)",766,0.246459,0.018277,0.228182
+HistGradientBoosting,smote,raw,4,"[0.3, 0.4)",806,0.346765,0.028536,0.318229
+HistGradientBoosting,smote,raw,5,"[0.4, 0.5)",1348,0.455722,0.039318,0.416404
+HistGradientBoosting,smote,raw,6,"[0.5, 0.6)",310,0.534708,0.041935,0.492772
+HistGradientBoosting,smote,raw,7,"[0.6, 0.7)",79,0.625633,0.025316,0.600316
+HistGradientBoosting,smote,raw,8,"[0.7, 0.8)",7,0.731931,0.0,0.731931
+HistGradientBoosting,smote,iso,1,"[0.0, 0.1)",6571,0.020473,0.024197,0.003725
+HistGradientBoosting,smote,platt,1,"[0.0, 0.1)",6571,0.019662,0.024197,0.004535
+XGBoost,no_smote,raw,1,"[0.0, 0.1)",6556,0.014459,0.024253,0.009794
+XGBoost,no_smote,raw,2,"[0.1, 0.2)",14,0.118702,0.0,0.118702
+XGBoost,no_smote,raw,3,"[0.2, 0.3)",1,0.206856,0.0,0.206856
+XGBoost,no_smote,iso,1,"[0.0, 0.1)",6571,0.018057,0.024197,0.006141
+XGBoost,no_smote,platt,1,"[0.0, 0.1)",6571,0.019456,0.024197,0.004741
+XGBoost,smote,raw,1,"[0.0, 0.1)",1846,0.082259,0.020585,0.061674
+XGBoost,smote,raw,2,"[0.1, 0.2)",1463,0.144131,0.010936,0.133195
+XGBoost,smote,raw,3,"[0.2, 0.3)",737,0.247341,0.02171,0.225631
+XGBoost,smote,raw,4,"[0.3, 0.4)",1069,0.355847,0.028999,0.326848
+XGBoost,smote,raw,5,"[0.4, 0.5)",1107,0.454674,0.038844,0.415831
+XGBoost,smote,raw,6,"[0.5, 0.6)",276,0.53839,0.043478,0.494912
+XGBoost,smote,raw,7,"[0.6, 0.7)",72,0.624817,0.041667,0.58315
+XGBoost,smote,raw,8,"[0.7, 0.8)",1,0.709418,0.0,0.709418
+XGBoost,smote,iso,1,"[0.0, 0.1)",6571,0.020357,0.024197,0.003841
+XGBoost,smote,platt,1,"[0.0, 0.1)",6571,0.019609,0.024197,0.004589
