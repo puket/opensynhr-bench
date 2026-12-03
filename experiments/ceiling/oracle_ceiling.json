@@ -1,0 +1,46 @@
+{
+  "study_id": "CEILING1",
+  "run_utc": "2026-11-29T09:50:51+00:00",
+  "method": "replicate generator separation.py weighting formula as an oracle predictor",
+  "formula_source": "configs/generator/separation_mini.yaml + src/opensynhr/generator/separation.py:455-492",
+  "evaluated_on": "train + validation eligible rows",
+  "rows": 15426,
+  "positives": 326,
+  "prevalence": 0.0211,
+  "results": [
+    {
+      "ตัวทำนาย": "O3 Oracle สูงสุดสัมบูรณ์ (รู้ทั้งสูตรและรู้ว่าใครจะออก)",
+      "PR-AUC": 1.0,
+      "ROC-AUC": 1.0,
+      "หมายเหตุ": "ทำไม่ได้จริง — ต้องรู้อนาคต"
+    },
+    {
+      "ตัวทำนาย": "O1 Oracle เต็ม (รู้สูตร + หน้าต่าง 90 วันก่อนออกจริง)",
+      "PR-AUC": 0.1102,
+      "ROC-AUC": 0.89059,
+      "หมายเหตุ": "ทำไม่ได้จริง — หน้าต่างกินอนาคต"
+    },
+    {
+      "ตัวทำนาย": "O2 Oracle เชิงรุก (รู้สูตร ใช้เฉพาะข้อมูลอดีต)",
+      "PR-AUC": 0.02701,
+      "ROC-AUC": 0.55758,
+      "หมายเหตุ": "*** เพดานที่ทำได้จริง ***"
+    },
+    {
+      "ตัวทำนาย": "แบบจำลองจริงของเรา (XGBoost หลังจูน, validation)",
+      "PR-AUC": 0.033,
+      "ROC-AUC": 0.5751,
+      "หมายเหตุ": "ผลที่รายงาน"
+    },
+    {
+      "ตัวทำนาย": "เกณฑ์เดาสุ่ม (prevalence)",
+      "PR-AUC": 0.02113,
+      "ROC-AUC": 0.5,
+      "หมายเหตุ": "พื้นฐาน"
+    }
+  ],
+  "achievable_ceiling_pr_auc": 0.02701,
+  "our_result_pr_auc": 0.033,
+  "share_of_ceiling_pct": 122.2,
+  "test_touched": false
+}

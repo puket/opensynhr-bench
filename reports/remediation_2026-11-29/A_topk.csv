@@ -1,0 +1,13 @@
+﻿model,top_k,precision_at_k,recall_at_k,lift
+decision_tree,5%,0.0394,0.0818,1.628
+decision_tree,10%,0.0288,0.1195,1.1915
+decision_tree,20%,0.0236,0.195,0.9735
+random_forest,5%,0.0242,0.0503,1.0019
+random_forest,10%,0.0212,0.0881,0.878
+random_forest,20%,0.0357,0.2956,1.476
+histogram_gradient_boosting,5%,0.0273,0.0566,1.1271
+histogram_gradient_boosting,10%,0.0364,0.1509,1.5051
+histogram_gradient_boosting,20%,0.035,0.2893,1.4446
+xgboost,5%,0.0303,0.0629,1.2523
+xgboost,10%,0.0319,0.1321,1.3169
+xgboost,20%,0.0388,0.3208,1.6016

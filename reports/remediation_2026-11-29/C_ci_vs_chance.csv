@@ -1,0 +1,5 @@
+﻿model,threshold,pr_auc_ci_low,prevalence,pr_auc_เหนือเดาสุ่ม,roc_auc_ci_low,roc_auc_เหนือ_0.5,recall_ci_low,alert_rate,recall_เหนือเดาสุ่ม
+decision_tree,0.02,0.0194,0.0242,False,0.4741,False,0.2548,0.2996,False
+random_forest,0.02,0.0218,0.0242,False,0.5105,True,0.3602,0.3304,True
+histogram_gradient_boosting,0.02,0.0222,0.0242,False,0.5158,True,0.3184,0.3287,False
+xgboost,0.02,0.0228,0.0242,False,0.5175,True,0.3952,0.3582,True

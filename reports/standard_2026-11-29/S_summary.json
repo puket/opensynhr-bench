@@ -1,0 +1,222 @@
+{
+  "dataset": "S01-standard-seed20260728",
+  "run_utc": "2026-11-29T11:46:00+00:00",
+  "seed": 20260729,
+  "test_touched": false,
+  "scale": {
+    "train_rows": 113072,
+    "train_pos": 1782,
+    "validation_rows": 85057,
+    "validation_pos": 1468,
+    "prevalence": 0.0173,
+    "epv": 162.0
+  },
+  "baseline_metrics": {
+    "decision_tree": {
+      "pr_auc": 0.01957,
+      "roc_auc": 0.5559,
+      "balanced_accuracy": 0.54029,
+      "mcc": 0.02376,
+      "f1": 0.04208,
+      "precision": 0.02241,
+      "recall": 0.34469,
+      "brier": 0.01695,
+      "log_loss": 0.08693,
+      "pr_auc_over_prevalence": 1.13367
+    },
+    "random_forest": {
+      "pr_auc": 0.02118,
+      "roc_auc": 0.55483,
+      "balanced_accuracy": 0.55402,
+      "mcc": 0.03273,
+      "f1": 0.04624,
+      "precision": 0.02475,
+      "recall": 0.35082,
+      "brier": 0.01695,
+      "log_loss": 0.0869,
+      "pr_auc_over_prevalence": 1.22705
+    },
+    "histogram_gradient_boosting": {
+      "pr_auc": 0.02249,
+      "roc_auc": 0.58547,
+      "balanced_accuracy": 0.55446,
+      "mcc": 0.03812,
+      "f1": 0.05142,
+      "precision": 0.02838,
+      "recall": 0.27316,
+      "brier": 0.01694,
+      "log_loss": 0.08659,
+      "pr_auc_over_prevalence": 1.30325
+    },
+    "xgboost": {
+      "pr_auc": 0.02402,
+      "roc_auc": 0.5883,
+      "balanced_accuracy": 0.56043,
+      "mcc": 0.04119,
+      "f1": 0.0525,
+      "precision": 0.0288,
+      "recall": 0.29632,
+      "brier": 0.01693,
+      "log_loss": 0.08624,
+      "pr_auc_over_prevalence": 1.39151
+    }
+  },
+  "fs2_new_features": {
+    "การมาสาย": [
+      "late_days_1m",
+      "late_days_3m",
+      "late_days_6m",
+      "late_minutes_3m",
+      "late_rate_3m",
+      "early_leave_days_3m"
+    ],
+    "ประเภทการลา": [
+      "sick_days_3m",
+      "personal_days_3m",
+      "unpaid_days_3m",
+      "nocall_days_3m",
+      "sick_ratio_3m",
+      "nocall_ratio_3m"
+    ],
+    "เงินเดือน/ตำแหน่ง": [
+      "salary_rank",
+      "job_level_rank",
+      "months_since_salary_change",
+      "salary_changes_12m"
+    ],
+    "บุคคล/องค์กร": [
+      "age_years",
+      "distance_rank",
+      "education_rank",
+      "is_fixed_term",
+      "is_direct_labor"
+    ]
+  },
+  "fs2_univariate_top10": [
+    {
+      "feature": "is_fixed_term",
+      "กลุ่ม": "บุคคล/องค์กร",
+      "auc": 0.6243,
+      "auc_strength": 0.6243
+    },
+    {
+      "feature": "tenure_months",
+      "กลุ่ม": "contract",
+      "auc": 0.4523,
+      "auc_strength": 0.5477
+    },
+    {
+      "feature": "available_history_months",
+      "กลุ่ม": "contract",
+      "auc": 0.453,
+      "auc_strength": 0.547
+    },
+    {
+      "feature": "available_history_days",
+      "กลุ่ม": "contract",
+      "auc": 0.453,
+      "auc_strength": 0.547
+    },
+    {
+      "feature": "overtime_hours_1m",
+      "กลุ่ม": "contract",
+      "auc": 0.5221,
+      "auc_strength": 0.5221
+    },
+    {
+      "feature": "overtime_hours_3m",
+      "กลุ่ม": "contract",
+      "auc": 0.521,
+      "auc_strength": 0.521
+    },
+    {
+      "feature": "absence_days_3m",
+      "กลุ่ม": "contract",
+      "auc": 0.519,
+      "auc_strength": 0.519
+    },
+    {
+      "feature": "salary_rank",
+      "กลุ่ม": "เงินเดือน/ตำแหน่ง",
+      "auc": 0.4825,
+      "auc_strength": 0.5175
+    },
+    {
+      "feature": "job_level_rank",
+      "กลุ่ม": "เงินเดือน/ตำแหน่ง",
+      "auc": 0.4827,
+      "auc_strength": 0.5173
+    },
+    {
+      "feature": "distance_rank",
+      "กลุ่ม": "บุคคล/องค์กร",
+      "auc": 0.5151,
+      "auc_strength": 0.5151
+    }
+  ],
+  "feature_sets_cv": [
+    {
+      "ชุดฟีเจอร์": "S-All (contract 11)",
+      "n": 11,
+      "mean CV PR-AUC": 0.02237,
+      "std": 0.0013,
+      "เทียบ S-All": 0.0
+    },
+    {
+      "ชุดฟีเจอร์": "S-NoDup (9)",
+      "n": 9,
+      "mean CV PR-AUC": 0.02242,
+      "std": 0.00131,
+      "เทียบ S-All": 5e-05
+    },
+    {
+      "ชุดฟีเจอร์": "S-Top5",
+      "n": 5,
+      "mean CV PR-AUC": 0.02229,
+      "std": 0.00075,
+      "เทียบ S-All": -8e-05
+    },
+    {
+      "ชุดฟีเจอร์": "S-Behaviour (6)",
+      "n": 6,
+      "mean CV PR-AUC": 0.0198,
+      "std": 0.00034,
+      "เทียบ S-All": -0.00257
+    },
+    {
+      "ชุดฟีเจอร์": "+ การมาสาย",
+      "n": 17,
+      "mean CV PR-AUC": 0.02191,
+      "std": 0.00114,
+      "เทียบ S-All": -0.00045
+    },
+    {
+      "ชุดฟีเจอร์": "+ ประเภทการลา",
+      "n": 17,
+      "mean CV PR-AUC": 0.02297,
+      "std": 0.00129,
+      "เทียบ S-All": 0.0006
+    },
+    {
+      "ชุดฟีเจอร์": "+ เงินเดือน/ตำแหน่ง",
+      "n": 15,
+      "mean CV PR-AUC": 0.02151,
+      "std": 0.00101,
+      "เทียบ S-All": -0.00086
+    },
+    {
+      "ชุดฟีเจอร์": "+ บุคคล/องค์กร",
+      "n": 16,
+      "mean CV PR-AUC": 0.03842,
+      "std": 0.00289,
+      "เทียบ S-All": 0.01606
+    },
+    {
+      "ชุดฟีเจอร์": "+ ทั้งหมด",
+      "n": 32,
+      "mean CV PR-AUC": 0.03857,
+      "std": 0.00149,
+      "เทียบ S-All": 0.01621
+    }
+  ]
+}

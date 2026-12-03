@@ -1,0 +1,567 @@
+{
+  "track": "C",
+  "run_utc": "2026-11-29T12:37:50+00:00",
+  "seed": 20260729,
+  "n_boot": 1000,
+  "cluster": "employment_episode",
+  "split": "validation",
+  "score_column": "p_cal",
+  "test_touched": false,
+  "threshold_policy": "เลือกครั้งเดียวจาก validation เต็มชุด (max F1) แล้วตรึงตลอด bootstrap",
+  "prevalence": 0.02419723025414701,
+  "thresholds": {
+    "decision_tree": 0.02,
+    "random_forest": 0.02,
+    "histogram_gradient_boosting": 0.02,
+    "xgboost": 0.02
+  },
+  "point_estimates": {
+    "decision_tree": {
+      "pr_auc": 0.02557,
+      "roc_auc": 0.52265,
+      "brier": 0.02367,
+      "recall": 0.3522,
+      "precision": 0.02844,
+      "f1": 0.05263,
+      "mcc": 0.01806,
+      "balanced_accuracy": 0.52693,
+      "alert_rate": 0.29965,
+      "precision_top5": 0.04038,
+      "recall_top5": 0.08892,
+      "precision_top10": 0.02957,
+      "recall_top10": 0.1305,
+      "precision_top20": 0.0238,
+      "recall_top20": 0.20669
+    },
+    "random_forest": {
+      "pr_auc": 0.0287,
+      "roc_auc": 0.56526,
+      "brier": 0.0239,
+      "recall": 0.45912,
+      "precision": 0.03363,
+      "f1": 0.06266,
+      "mcc": 0.0431,
+      "balanced_accuracy": 0.56596,
+      "alert_rate": 0.33039,
+      "precision_top5": 0.02544,
+      "recall_top5": 0.05662,
+      "precision_top10": 0.02183,
+      "recall_top10": 0.09264,
+      "precision_top20": 0.03644,
+      "recall_top20": 0.3192
+    },
+    "histogram_gradient_boosting": {
+      "pr_auc": 0.02809,
+      "roc_auc": 0.56015,
+      "brier": 0.02362,
+      "recall": 0.40881,
+      "precision": 0.03009,
+      "f1": 0.05606,
+      "mcc": 0.02685,
+      "balanced_accuracy": 0.54104,
+      "alert_rate": 0.32872,
+      "precision_top5": 0.02719,
+      "recall_top5": 0.0517,
+      "precision_top10": 0.03701,
+      "recall_top10": 0.15709,
+      "precision_top20": 0.03518,
+      "recall_top20": 0.29501
+    },
+    "xgboost": {
+      "pr_auc": 0.02981,
+      "roc_auc": 0.56755,
+      "brier": 0.02359,
+      "recall": 0.47799,
+      "precision": 0.03229,
+      "f1": 0.06049,
+      "mcc": 0.03933,
+      "balanced_accuracy": 0.56136,
+      "alert_rate": 0.35824,
+      "precision_top5": 0.03131,
+      "recall_top5": 0.065,
+      "precision_top10": 0.03276,
+      "recall_top10": 0.13998,
+      "precision_top20": 0.03892,
+      "recall_top20": 0.33133
+    }
+  },
+  "ci_95": {
+    "decision_tree": {
+      "pr_auc": [
+        0.01937,
+        0.03324
+      ],
+      "roc_auc": [
+        0.47412,
+        0.57406
+      ],
+      "recall": [
+        0.25478,
+        0.45408
+      ],
+      "precision": [
+        0.01859,
+        0.03961
+      ],
+      "f1": [
+        0.03467,
+        0.07253
+      ],
+      "mcc": [
+        -0.01551,
+        0.05288
+      ],
+      "balanced_accuracy": [
+        0.47644,
+        0.57785
+      ],
+      "brier": [
+        0.01865,
+        0.02851
+      ],
+      "precision_top5": [
+        0.01187,
+        0.05597
+      ],
+      "recall_top5": [
+        0.0249,
+        0.12031
+      ],
+      "precision_top10": [
+        0.01421,
+        0.04506
+      ],
+      "recall_top10": [
+        0.06983,
+        0.18708
+      ],
+      "precision_top20": [
+        0.01458,
+        0.03722
+      ],
+      "recall_top20": [
+        0.1393,
+        0.30228
+      ]
+    },
+    "random_forest": {
+      "pr_auc": [
+        0.02185,
+        0.03749
+      ],
+      "roc_auc": [
+        0.51051,
+        0.61784
+      ],
+      "recall": [
+        0.36023,
+        0.55557
+      ],
+      "precision": [
+        0.02404,
+        0.04403
+      ],
+      "f1": [
+        0.04512,
+        0.0813
+      ],
+      "mcc": [
+        0.01067,
+        0.07731
+      ],
+      "balanced_accuracy": [
+        0.51751,
+        0.61532
+      ],
+      "brier": [
+        0.01887,
+        0.02903
+      ],
+      "precision_top5": [
+        0.00925,
+        0.05514
+      ],
+      "recall_top5": [
+        0.02036,
+        0.11541
+      ],
+      "precision_top10": [
+        0.01609,
+        0.05051
+      ],
+      "recall_top10": [
+        0.0741,
+        0.20733
+      ],
+      "precision_top20": [
+        0.02112,
+        0.04597
+      ],
+      "recall_top20": [
+        0.19778,
+        0.37781
+      ]
+    },
+    "histogram_gradient_boosting": {
+      "pr_auc": [
+        0.02218,
+        0.03701
+      ],
+      "roc_auc": [
+        0.51581,
+        0.60944
+      ],
+      "recall": [
+        0.31842,
+        0.50611
+      ],
+      "precision": [
+        0.02163,
+        0.04031
+      ],
+      "f1": [
+        0.04066,
+        0.07408
+      ],
+      "mcc": [
+        -0.00217,
+        0.05895
+      ],
+      "balanced_accuracy": [
+        0.49678,
+        0.58801
+      ],
+      "brier": [
+        0.01922,
+        0.02912
+      ],
+      "precision_top5": [
+        0.01232,
+        0.05985
+      ],
+      "recall_top5": [
+        0.02609,
+        0.11892
+      ],
+      "precision_top10": [
+        0.01712,
+        0.05133
+      ],
+      "recall_top10": [
+        0.07726,
+        0.20345
+      ],
+      "precision_top20": [
+        0.02093,
+        0.04383
+      ],
+      "recall_top20": [
+        0.1872,
+        0.34786
+      ]
+    },
+    "xgboost": {
+      "pr_auc": [
+        0.02281,
+        0.04016
+      ],
+      "roc_auc": [
+        0.5175,
+        0.61878
+      ],
+      "recall": [
+        0.39522,
+        0.57544
+      ],
+      "precision": [
+        0.02366,
+        0.04258
+      ],
+      "f1": [
+        0.04471,
+        0.07881
+      ],
+      "mcc": [
+        0.01146,
+        0.07127
+      ],
+      "balanced_accuracy": [
+        0.51791,
+        0.61006
+      ],
+      "brier": [
+        0.01874,
+        0.02881
+      ],
+      "precision_top5": [
+        0.01872,
+        0.06528
+      ],
+      "recall_top5": [
+        0.04144,
+        0.1312
+      ],
+      "precision_top10": [
+        0.01993,
+        0.05566
+      ],
+      "recall_top10": [
+        0.09063,
+        0.22005
+      ],
+      "precision_top20": [
+        0.02256,
+        0.0484
+      ],
+      "recall_top20": [
+        0.20904,
+        0.37827
+      ]
+    }
+  },
+  "criterion_7_1_3_item_2": {
+    "decision_tree": {
+      "pr_auc_width": 0.0139,
+      "recall_width": 0.1993,
+      "limit": 0.25,
+      "pass_on_pr_auc": true,
+      "pass_on_recall": true
+    },
+    "random_forest": {
+      "pr_auc_width": 0.0156,
+      "recall_width": 0.1953,
+      "limit": 0.25,
+      "pass_on_pr_auc": true,
+      "pass_on_recall": true
+    },
+    "histogram_gradient_boosting": {
+      "pr_auc_width": 0.0148,
+      "recall_width": 0.1877,
+      "limit": 0.25,
+      "pass_on_pr_auc": true,
+      "pass_on_recall": true
+    },
+    "xgboost": {
+      "pr_auc_width": 0.0173,
+      "recall_width": 0.1802,
+      "limit": 0.25,
+      "pass_on_pr_auc": true,
+      "pass_on_recall": true
+    }
+  },
+  "ci_overlap_pairs": [
+    {
+      "metric": "pr_auc",
+      "model_a": "decision_tree",
+      "model_b": "random_forest",
+      "a": 0.0256,
+      "b": 0.0287,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "decision_tree",
+      "model_b": "random_forest",
+      "a": 0.5226,
+      "b": 0.5653,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "decision_tree",
+      "model_b": "random_forest",
+      "a": 0.3522,
+      "b": 0.4591,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "pr_auc",
+      "model_a": "decision_tree",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.0256,
+      "b": 0.0281,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "decision_tree",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.5226,
+      "b": 0.5602,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "decision_tree",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.3522,
+      "b": 0.4088,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "pr_auc",
+      "model_a": "decision_tree",
+      "model_b": "xgboost",
+      "a": 0.0256,
+      "b": 0.0298,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "decision_tree",
+      "model_b": "xgboost",
+      "a": 0.5226,
+      "b": 0.5676,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "decision_tree",
+      "model_b": "xgboost",
+      "a": 0.3522,
+      "b": 0.478,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "pr_auc",
+      "model_a": "random_forest",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.0287,
+      "b": 0.0281,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "random_forest",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.5653,
+      "b": 0.5602,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "random_forest",
+      "model_b": "histogram_gradient_boosting",
+      "a": 0.4591,
+      "b": 0.4088,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "pr_auc",
+      "model_a": "random_forest",
+      "model_b": "xgboost",
+      "a": 0.0287,
+      "b": 0.0298,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "random_forest",
+      "model_b": "xgboost",
+      "a": 0.5653,
+      "b": 0.5676,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "random_forest",
+      "model_b": "xgboost",
+      "a": 0.4591,
+      "b": 0.478,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "pr_auc",
+      "model_a": "histogram_gradient_boosting",
+      "model_b": "xgboost",
+      "a": 0.0281,
+      "b": 0.0298,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "roc_auc",
+      "model_a": "histogram_gradient_boosting",
+      "model_b": "xgboost",
+      "a": 0.5602,
+      "b": 0.5676,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    },
+    {
+      "metric": "recall",
+      "model_a": "histogram_gradient_boosting",
+      "model_b": "xgboost",
+      "a": 0.4088,
+      "b": 0.478,
+      "ci_overlap": true,
+      "สรุป": "แยกความต่างไม่ได้"
+    }
+  ],
+  "chance_comparison": [
+    {
+      "model": "decision_tree",
+      "threshold": 0.02,
+      "pr_auc_ci_low": 0.0194,
+      "prevalence": 0.0242,
+      "pr_auc_เหนือเดาสุ่ม": false,
+      "roc_auc_ci_low": 0.4741,
+      "roc_auc_เหนือ_0.5": false,
+      "recall_ci_low": 0.2548,
+      "alert_rate": 0.2996,
+      "recall_เหนือเดาสุ่ม": false
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.02,
+      "pr_auc_ci_low": 0.0218,
+      "prevalence": 0.0242,
+      "pr_auc_เหนือเดาสุ่ม": false,
+      "roc_auc_ci_low": 0.5105,
+      "roc_auc_เหนือ_0.5": true,
+      "recall_ci_low": 0.3602,
+      "alert_rate": 0.3304,
+      "recall_เหนือเดาสุ่ม": true
+    },
+    {
+      "model": "histogram_gradient_boosting",
+      "threshold": 0.02,
+      "pr_auc_ci_low": 0.0222,
+      "prevalence": 0.0242,
+      "pr_auc_เหนือเดาสุ่ม": false,
+      "roc_auc_ci_low": 0.5158,
+      "roc_auc_เหนือ_0.5": true,
+      "recall_ci_low": 0.3184,
+      "alert_rate": 0.3287,
+      "recall_เหนือเดาสุ่ม": false
+    },
+    {
+      "model": "xgboost",
+      "threshold": 0.02,
+      "pr_auc_ci_low": 0.0228,
+      "prevalence": 0.0242,
+      "pr_auc_เหนือเดาสุ่ม": false,
+      "roc_auc_ci_low": 0.5175,
+      "roc_auc_เหนือ_0.5": true,
+      "recall_ci_low": 0.3952,
+      "alert_rate": 0.3582,
+      "recall_เหนือเดาสุ่ม": true
+    }
+  ],
+  "note": "เกณฑ์ความกว้าง 0.25 กับ PR-AUC ผ่านโดยอัตโนมัติเพราะค่าอยู่ใกล้ 0 การทดสอบกับ Recall ซึ่งอยู่กลางช่วง 0-1 จึงเป็นการตรวจสอบที่มีความหมายกว่า"
+}

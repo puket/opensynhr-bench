@@ -1,0 +1,79 @@
+{
+  "track": "B",
+  "run_utc": "2026-11-29T10:35:39+00:00",
+  "seed": 20260729,
+  "problem": "population.py:218 ใช้ rng.random() < 0.35 คงที่ -> label เป็นการสุ่มที่ไม่ขึ้นกับฟีเจอร์",
+  "proposal": "ให้ p_close ขึ้นกับพฤติกรรม: p_close_i = p0 * exp(beta * z_i), z = 0.7*OT_3m + 0.3*absence_3m (มาตรฐาน)",
+  "method": "จำลอง label ใหม่บนฟีเจอร์และแถวชุดเดิม คุม prevalence เท่าเดิม ทำซ้ำ 3 ครั้ง",
+  "source_untouched": true,
+  "test_touched": false,
+  "results": [
+    {
+      "beta": 0.0,
+      "pr_auc": 0.0242,
+      "roc_auc": 0.49457,
+      "f1": 0.0462,
+      "mcc": 0.01076,
+      "balanced_accuracy": 0.50496,
+      "prevalence": 0.02349,
+      "คำอธิบาย": "เท่ากับ generator ปัจจุบัน (ไม่มีสัญญาณ)"
+    },
+    {
+      "beta": 0.5,
+      "pr_auc": 0.03103,
+      "roc_auc": 0.56029,
+      "f1": 0.06379,
+      "mcc": 0.04296,
+      "balanced_accuracy": 0.55211,
+      "prevalence": 0.02369,
+      "คำอธิบาย": "สัญญาณระดับ beta=0.5"
+    },
+    {
+      "beta": 1.0,
+      "pr_auc": 0.0559,
+      "roc_auc": 0.6882,
+      "f1": 0.1084,
+      "mcc": 0.09319,
+      "balanced_accuracy": 0.64003,
+      "prevalence": 0.02344,
+      "คำอธิบาย": "สัญญาณระดับ beta=1.0"
+    },
+    {
+      "beta": 1.5,
+      "pr_auc": 0.12259,
+      "roc_auc": 0.78566,
+      "f1": 0.2033,
+      "mcc": 0.18872,
+      "balanced_accuracy": 0.71827,
+      "prevalence": 0.02303,
+      "คำอธิบาย": "สัญญาณระดับ beta=1.5"
+    },
+    {
+      "beta": 2.0,
+      "pr_auc": 0.23529,
+      "roc_auc": 0.85911,
+      "f1": 0.31254,
+      "mcc": 0.29934,
+      "balanced_accuracy": 0.77954,
+      "prevalence": 0.02435,
+      "คำอธิบาย": "สัญญาณระดับ beta=2.0"
+    },
+    {
+      "beta": 3.0,
+      "pr_auc": 0.42417,
+      "roc_auc": 0.9279,
+      "f1": 0.45132,
+      "mcc": 0.44,
+      "balanced_accuracy": 0.85535,
+      "prevalence": 0.02237,
+      "คำอธิบาย": "สัญญาณระดับ beta=3.0"
+    }
+  ],
+  "beta_needed_for_0.5": {
+    "pr_auc": null,
+    "f1": null,
+    "mcc": null,
+    "roc_auc": 0.5,
+    "balanced_accuracy": 0.0
+  }
+}

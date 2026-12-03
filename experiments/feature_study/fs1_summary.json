@@ -1,0 +1,165 @@
+{
+  "study_id": "FS1",
+  "status": "exploratory — pending advisor approval, not a reported result",
+  "run_utc": "2026-11-29T09:27:10+00:00",
+  "seed": 20260729,
+  "test_touched": false,
+  "rationale": "generator separation.py uses is_late=(late_minutes>0) with voluntary_late=0.80 but approved features contain no lateness feature",
+  "new_attendance_features": [
+    "late_days_1m",
+    "late_minutes_1m",
+    "late_days_3m",
+    "late_minutes_3m",
+    "late_days_6m",
+    "late_minutes_6m",
+    "early_leave_days_3m",
+    "late_rate_3m"
+  ],
+  "new_control_features": [
+    "age_years",
+    "distance_rank",
+    "education_rank",
+    "is_fixed_term",
+    "is_direct_labor",
+    "salary_rank",
+    "job_level_rank",
+    "dept_is_direct"
+  ],
+  "cv_feature_sets": [
+    {
+      "ชุดฟีเจอร์": "A. contract 11 ตัว (ของเดิม)",
+      "จำนวนฟีเจอร์": 11,
+      "mean CV PR-AUC": 0.02871,
+      "std": 0.00831,
+      "fold1": 0.03611,
+      "fold2": 0.0171,
+      "fold3": 0.03292,
+      "เทียบของเดิม": 0.0
+    },
+    {
+      "ชุดฟีเจอร์": "B. contract + การมาสาย",
+      "จำนวนฟีเจอร์": 19,
+      "mean CV PR-AUC": 0.02411,
+      "std": 0.00454,
+      "fold1": 0.02512,
+      "fold2": 0.01811,
+      "fold3": 0.02909,
+      "เทียบของเดิม": -0.00461
+    },
+    {
+      "ชุดฟีเจอร์": "C. contract + ตารางอื่น (อายุ/ระยะทาง/เงินเดือน)",
+      "จำนวนฟีเจอร์": 19,
+      "mean CV PR-AUC": 0.03047,
+      "std": 0.009,
+      "fold1": 0.04319,
+      "fold2": 0.02425,
+      "fold3": 0.02396,
+      "เทียบของเดิม": 0.00176
+    },
+    {
+      "ชุดฟีเจอร์": "D. contract + ทั้งหมด",
+      "จำนวนฟีเจอร์": 27,
+      "mean CV PR-AUC": 0.03053,
+      "std": 0.00664,
+      "fold1": 0.0314,
+      "fold2": 0.02199,
+      "fold3": 0.0382,
+      "เทียบของเดิม": 0.00182
+    },
+    {
+      "ชุดฟีเจอร์": "E. การมาสายอย่างเดียว",
+      "จำนวนฟีเจอร์": 8,
+      "mean CV PR-AUC": 0.02236,
+      "std": 0.00312,
+      "fold1": 0.02417,
+      "fold2": 0.01797,
+      "fold3": 0.02494,
+      "เทียบของเดิม": -0.00635
+    }
+  ],
+  "validation_single_check": [
+    {
+      "ชุดฟีเจอร์": "A. contract 11 ตัว (ของเดิม)",
+      "PR-AUC (validation)": 0.03299738548775759,
+      "ROC-AUC": 0.5750739572421207
+    },
+    {
+      "ชุดฟีเจอร์": "B. contract + การมาสาย",
+      "PR-AUC (validation)": 0.03281271875320889,
+      "ROC-AUC": 0.5758297139404497
+    }
+  ],
+  "validation_prevalence": 0.0242,
+  "top_univariate": [
+    {
+      "feature": "is_fixed_term",
+      "กลุ่ม": "ใหม่: ตารางอื่น",
+      "auc": 0.5936,
+      "auc_strength": 0.5936,
+      "ap": 0.0251
+    },
+    {
+      "feature": "overtime_hours_3m",
+      "กลุ่ม": "contract",
+      "auc": 0.5904,
+      "auc_strength": 0.5904,
+      "ap": 0.0275
+    },
+    {
+      "feature": "overtime_hours_1m",
+      "กลุ่ม": "contract",
+      "auc": 0.5807,
+      "auc_strength": 0.5807,
+      "ap": 0.0275
+    },
+    {
+      "feature": "overtime_hours_6m",
+      "กลุ่ม": "contract",
+      "auc": 0.5493,
+      "auc_strength": 0.5493,
+      "ap": 0.0279
+    },
+    {
+      "feature": "age_years",
+      "กลุ่ม": "ใหม่: ตารางอื่น",
+      "auc": 0.5457,
+      "auc_strength": 0.5457,
+      "ap": 0.0225
+    },
+    {
+      "feature": "job_level_rank",
+      "กลุ่ม": "ใหม่: ตารางอื่น",
+      "auc": 0.5418,
+      "auc_strength": 0.5418,
+      "ap": 0.0206
+    },
+    {
+      "feature": "is_direct_labor",
+      "กลุ่ม": "ใหม่: ตารางอื่น",
+      "auc": 0.5409,
+      "auc_strength": 0.5409,
+      "ap": 0.0206
+    },
+    {
+      "feature": "dept_is_direct",
+      "กลุ่ม": "ใหม่: ตารางอื่น",
+      "auc": 0.5409,
+      "auc_strength": 0.5409,
+      "ap": 0.0206
+    },
+    {
+      "feature": "available_history_days",
+      "กลุ่ม": "contract",
+      "auc": 0.4621,
+      "auc_strength": 0.5379,
+      "ap": 0.0167
+    },
+    {
+      "feature": "available_history_months",
+      "กลุ่ม": "contract",
+      "auc": 0.4621,
+      "auc_strength": 0.5379,
+      "ap": 0.0167
+    }
+  ]
+}
