@@ -50,6 +50,14 @@ configs/sealed_test/*.json
 # Personal IS documents (proposal originals) - never commit
 docs_ake/
 
+# Office lock files (left behind while a document is open)
+~$*
+
 # Experiment audit trail and report tables must be versioned (override *.csv above)
-!experiments/*.csv
-!reports/**/table_*.csv
+# These are the evidence files cited in reports to the advisor and must be traceable.
+!experiments/**/*.csv
+!reports/**/*.csv
+
+# Prediction-level evidence (row id, episode, date, target, raw/calibrated score, threshold).
+# Small files; the dataset parquet under data/ stays ignored.
+!reports/**/*predictions*.parquet
