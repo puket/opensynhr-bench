@@ -1,0 +1,18 @@
+# รุ่นของ package ที่ใช้จริงในงาน IS (ตรึงไว้เพื่อให้ผลตรงกันเมื่อย้ายเครื่อง)
+# ติดตั้งหลัง pip install -e . ของ benchmark:
+#   .\.venv\Scripts\python.exe -m pip install -r analysis\requirements-analysis.txt
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==25.0.1
+PyYAML==6.0.3
+jsonschema==4.26.0
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+imbalanced-learn==0.14.2
+matplotlib==3.11.2
+openpyxl==3.1.5
+# ใช้เฉพาะตอนอ่าน/สร้างเอกสาร ไม่จำเป็นต่อการรันผลการทดลอง
+python-docx==1.2.0
+fpdf2==2.9.0
+pymupdf==1.28.2

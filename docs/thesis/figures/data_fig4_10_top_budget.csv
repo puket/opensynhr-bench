@@ -1,0 +1,9 @@
+﻿model,experiment,H
+Decision Tree,no_smote,18
+Decision Tree,smote,12
+Random Forest,no_smote,24
+Random Forest,smote,27
+HistGradientBoosting,no_smote,18
+HistGradientBoosting,smote,24
+XGBoost,no_smote,22
+XGBoost,smote,23

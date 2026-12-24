@@ -119,7 +119,7 @@
 | validation (2022-09→2023-02) | **6,571** | 159 | 2.42% |
 | test (2023-05→2023-12) | **10,708** | 411 | 3.84% |
 
-→ **ตรงตารางที่ 4 ใน proposal ทุกตัว** (ตัวเลข proposal เป็นค่าจริง ไม่ใช่ค่าสมมติ) | Null label 1,119 (competing 767 / ยื่นใบลาออกแล้ว 416 / followup ไม่ครบ 1) | EPV = 167/11 = 15.2 | **Go/No-Go = GO**
+→ **ตรงตารางที่ 4 ใน proposal ทุกตัว** (ตัวเลข proposal เป็นค่าจริง ไม่ใช่ค่าสมมติ) | Null label 1,119 (competing 767 / ยื่นใบลาออกแล้วแต่ไม่ competing 351 / followup ไม่ครบ 1 — ยื่นใบลาออกทั้งหมด 416 แต่ 65 แถวซ้อนกับ competing, ตรวจ 24 ธ.ค. 2569) | EPV = 167/11 = 15.2 | **Go/No-Go = GO**
 
 **สิ่งที่ยืนยันจากโค้ด feature_mart.py แล้ว:** กัน leakage ด้วย `recorded_at <= reference_date` (บรรทัด ~382); แถวที่ยื่นใบลาออกก่อน reference date ถูกตัด (`proactive_prediction_eligible`, ~464); `absence_days_*` นับ**ทุก** absence_code รวมกัน (~526) — เป็น limitation ที่ต้องเขียนในรายงาน
 

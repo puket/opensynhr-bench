@@ -198,6 +198,8 @@ commit `ea0c4a7`, `f2ee6be`, `ff19800`, `4796061`
 | เพดานทางทฤษฎี | `experiments/ceiling/` |
 | บันทึกการจูนทุกรอบ | `experiments/runs.csv` |
 | ข้อเสนอแนะอาจารย์ | `docs/advisor_feedback/` |
+| ร่างเนื้อหาเล่มและรูปประกอบ | `docs/thesis/` (สร้างรูปด้วย `analysis/thesis_figures.py`) |
+| วิธีย้ายเครื่องและใช้ Git | `docs/SETUP_AND_MIGRATION.md` |
 | วิธีรันซ้ำ | `reports/fold_correct_2026-12-03/09_reproducibility.json` |
 
 ---
