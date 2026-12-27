@@ -1,0 +1,5 @@
+﻿check,fit_role,scored_role,fit_rows,fit_unique_row_ids,scored_rows,scored_unique_row_ids,duplicate_row_ids_within_fit,duplicate_row_ids_within_scored,row_ids_in_both,episode_month_pairs_in_both,fit_date_max,scored_date_min,dates_strictly_ordered,episodes_in_both_info_only
+fold 1,fit,oof,1214,1214,1731,1731,0,0,0,0,2021-06-30,2021-10-31,True,318
+fold 2,fit,oof,2533,2533,2116,2116,0,0,0,0,2021-09-30,2022-01-31,True,447
+fold 3,fit,oof,4264,4264,2475,2475,0,0,0,0,2021-12-31,2022-04-30,True,592
+final refit,official train,official validation,8855,8855,6571,6571,0,0,0,0,2022-06-30,2022-09-30,True,836

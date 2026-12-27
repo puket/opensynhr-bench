@@ -1,0 +1,5 @@
+﻿check,cutoff_reference_date,cutoff_timestamp_utc,fit_rows,fit_positives,latest_fit_reference_date,latest_horizon_end,min_slack_days_horizon_to_cutoff,rows_horizon_not_closed,rows_with_event_in_horizon,latest_event_recorded_at,min_days_event_recorded_before_cutoff,rows_event_not_yet_recorded,positives_with_event_in_horizon,rows_label_not_ready,all_labels_ready
+fold 1,2021-10-31,2021-10-31T23:59:59+00:00,1214,23,2021-06-30,2021-09-28,33,0,23,2021-08-13T12:00:00+00:00,79.5,0,23,0,True
+fold 2,2022-01-31,2022-01-31T23:59:59+00:00,2533,43,2021-09-30,2021-12-29,33,0,43,2021-11-26T12:00:00+00:00,66.5,0,43,0,True
+fold 3,2022-04-30,2022-04-30T23:59:59+00:00,4264,88,2021-12-31,2022-03-31,30,0,88,2022-03-06T12:00:00+00:00,55.5,0,88,0,True
+final refit,2022-09-30,2022-09-30T23:59:59+00:00,8855,167,2022-06-30,2022-09-28,2,0,167,2022-09-05T12:00:00+00:00,25.5,0,167,0,True
