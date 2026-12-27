@@ -1,0 +1,13 @@
+﻿model,class_policy,cutoff_score,rows_tied_at_cutoff,tied_rows_taken_inside_K,tie_break_used
+Decision Tree,สัดส่วนเดิม,0.023973015924101365,184,35,True
+Decision Tree,ถ่วงน้ำหนักคลาส,0.020194446845479424,738,142,True
+Decision Tree,SMOTE,0.021370455617309103,2349,409,True
+Random Forest,สัดส่วนเดิม,0.022356632567547906,1,1,False
+Random Forest,ถ่วงน้ำหนักคลาส,0.023905765199930703,1,1,False
+Random Forest,SMOTE,0.020541103807327096,1,1,False
+HistGradientBoosting,สัดส่วนเดิม,0.020468486770187626,6,5,True
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,0.020427748746847742,1,1,False
+HistGradientBoosting,SMOTE,0.02138902714109931,26,15,True
+XGBoost,สัดส่วนเดิม,0.019866037060729373,2,2,False
+XGBoost,ถ่วงน้ำหนักคลาส,0.023380933337993196,7,7,False
+XGBoost,SMOTE,0.020473619937017237,30,12,True

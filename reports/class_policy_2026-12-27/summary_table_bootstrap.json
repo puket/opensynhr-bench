@@ -1,0 +1,70 @@
+{
+  "addresses": "แผนสามสัปดาห์ของอาจารย์ 4 ธ.ค. 2569 หน้า 4 สัปดาห์ที่ 2 (สิ่งที่ส่ง)",
+  "rules": {
+    "rows": 6571,
+    "positives": 159,
+    "K": 657,
+    "score_type": "probability_platt",
+    "tie_break": "SHA-256 ของ 'seed:source_row_id' (เหมือนสคริปต์ 17)",
+    "expected_random": 15.897580276974585,
+    "targets": {
+      "interim": 32,
+      "stretch": 40
+    }
+  },
+  "bootstrap": {
+    "type": "paired cluster bootstrap",
+    "cluster": "employment_episode_id",
+    "n_episodes": 1275,
+    "n_boot": 2000,
+    "n_usable": 2000,
+    "seed": 20260729,
+    "pairing": "ชุด episode เดียวกันในแต่ละรอบใช้กับทั้ง 12 เงื่อนไข",
+    "ci": "percentile 2.5-97.5",
+    "budget_in_bootstrap": "K = floor(0.10 x จำนวนแถวของรอบนั้น) รายงานเป็น Precision"
+  },
+  "headline": {
+    "best_by_H": {
+      "model": "Random Forest",
+      "class_policy": "ถ่วงน้ำหนักคลาส",
+      "H_found": 34,
+      "AP": 0.035096610786465754
+    },
+    "conditions_reaching_32": 1,
+    "conditions_reaching_40": 0,
+    "AP_diff_ci_excluding_0": 0,
+    "comparisons": 8
+  },
+  "matches_week1_script17": true,
+  "smote_ci_matches_script16": true,
+  "test_touched": false,
+  "provenance": {
+    "script": "analysis/20_class_policy_table_bootstrap.py",
+    "run_utc": "2026-12-27T13:56:41+00:00",
+    "dataset_instance": "S01-mini",
+    "source_commit": "5660393312d8bb3018f584343e3987fda9abfb79",
+    "source_branch": "is/progress-2026-09-19",
+    "source_dirty": true,
+    "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+    "sha256": {
+      "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+      "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+      "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+      "predictions_validation": "8d402eca79cdaee232e0cc93ca05124ece54dd01b6a124c374c2c67ab6cda539",
+      "week1_table": "3fcd1658c2a7097073dbb2a91df4b309da76ae54786b4a8e1f5ba1fa07782333",
+      "script16_r11": "04a2ef0ad98da42be47b09024210c18d42b268feeba739ae8932df6019b5d093"
+    },
+    "seed": 20260729,
+    "randomness_control": "สุ่ม episode ด้วย numpy default_rng(seed) ชุดเดียว ใช้ดัชนีเดียวกันกับทุกเงื่อนไขในทุกรอบ",
+    "package_versions": {
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "imbalanced-learn": "0.14.2",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows 11",
+    "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี"
+  }
+}

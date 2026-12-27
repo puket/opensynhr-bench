@@ -1,0 +1,9 @@
+﻿model_id,experiment,max_abs_diff_raw,max_abs_diff_isotonic,max_abs_diff_platt
+decision_tree,no_smote,0.0,0.0,0.0
+decision_tree,smote,0.0,0.0,0.0
+histogram_gradient_boosting,no_smote,0.0,0.0,0.0
+histogram_gradient_boosting,smote,0.0,0.0,0.0
+random_forest,no_smote,0.0,0.0,0.0
+random_forest,smote,0.0,0.0,0.0
+xgboost,no_smote,0.0,0.0,0.0
+xgboost,smote,0.0,0.0,0.0
