@@ -1,0 +1,184 @@
+{
+  "guide": {
+    "reference": "คู่มือการเริ่มใช้ OpenSynHR-Bench สำหรับงานวิจัยของคณินณัฏฐ์ หัวข้อ 20 หน้า 12",
+    "canonical_manifest_sha256": "ac139614bf503080c5d10cae9b5f481cea5b1692c1058c4487713ee441534847"
+  },
+  "local": {
+    "manifest_file": "data/S01-mini/generation_manifest.json",
+    "manifest_sha256": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+    "manifest_bytes": 1344,
+    "manifest_line_ending": "CRLF",
+    "verify_report_verified": true,
+    "matches_guide": false,
+    "fields_inside_manifest": [
+      "benchmark_version",
+      "config_sha256",
+      "created_at",
+      "dataset_instance_id",
+      "edition",
+      "file_sha256",
+      "generator_version",
+      "notice_buffer_days",
+      "row_counts",
+      "scenario_id",
+      "seed"
+    ]
+  },
+  "config_files": [
+    {
+      "file": "configs/scenarios/S01_baseline.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/dataset_sizes/mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/generator/population_mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/generator/organization_history_mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/generator/attendance_mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/generator/separation_mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    },
+    {
+      "file": "configs/generator/feature_mart_mini.yaml",
+      "line_ending_on_disk": "CRLF",
+      "line_ending_in_git": "LF"
+    }
+  ],
+  "config_sha256": {
+    "from_disk": "8c7624a2d768d4a5605875b98a798db3b921e6ca84d8a1d6ad2fbc33cd0bbea6",
+    "from_git_lf": "d1398ecc53bd07accbe3ba80eb00055da0b59dd1a6044085ef5541872d674e3f",
+    "recorded_in_manifest": "8c7624a2d768d4a5605875b98a798db3b921e6ca84d8a1d6ad2fbc33cd0bbea6"
+  },
+  "manifest_variants": [
+    {
+      "config": "config CRLF (ไฟล์ในเครื่อง)",
+      "manifest_line_ending": "LF",
+      "manifest_sha256": "274f55a608ec9fdbb0ce568780cbd93e7ffbfdfecee95705a9a973449a657110",
+      "equals_local_file": false,
+      "equals_guide": false
+    },
+    {
+      "config": "config CRLF (ไฟล์ในเครื่อง)",
+      "manifest_line_ending": "CRLF",
+      "manifest_sha256": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+      "equals_local_file": true,
+      "equals_guide": false
+    },
+    {
+      "config": "config LF (ตาม git)",
+      "manifest_line_ending": "LF",
+      "manifest_sha256": "d56f71a0c24068bf23f58bfc58e1746c415d3bcd933331a2c2907cc760780a38",
+      "equals_local_file": false,
+      "equals_guide": false
+    },
+    {
+      "config": "config LF (ตาม git)",
+      "manifest_line_ending": "CRLF",
+      "manifest_sha256": "67bc39593d07c15a3dc2548f7ad87f98e2f598ce66c6d00640a6c90a787287f2",
+      "equals_local_file": false,
+      "equals_guide": false
+    }
+  ],
+  "parquet_writers": {
+    "attendance_daily.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "employee_master.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "employee_month_features.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "employment_episode.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "official_splits.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "organization_history.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    },
+    "separation_events.parquet": {
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "metadata_keys": [
+        "ARROW:schema",
+        "pandas"
+      ]
+    }
+  },
+  "conclusion": {
+    "local_hash_reproduced": true,
+    "guide_hash_reproduced": false,
+    "cause_confirmed": "config 7 ไฟล์และไฟล์ manifest ในเครื่องเป็น CRLF เพราะ git บน Windows ตั้ง core.autocrlf=true และ repo ไม่มี .gitattributes ส่วน config_sha256 อ่านไฟล์เป็น byte ดิบ จึงได้ค่าต่างจากเครื่องที่เก็บไฟล์แบบ LF",
+    "cause_remaining": "เปลี่ยนเป็น LF ทั้งหมดแล้วยังไม่ได้ค่าในคู่มือ แปลว่าค่าอื่นใน manifest ต่างกันด้วย ที่สันนิษฐานคือ hash ของไฟล์ parquet ซึ่งฝังรุ่นของตัวเขียนไว้ ยืนยันได้เมื่อได้ไฟล์ generation_manifest.json ของชุด canonical มาเทียบรายไฟล์"
+  },
+  "test_touched": false,
+  "provenance": {
+    "script": "analysis/22_manifest_reconciliation.py",
+    "run_utc": "2026-12-27T14:33:52+00:00",
+    "dataset_instance": "S01-mini",
+    "source_commit": "ee2188040220e9f13ff1bc2689185fd9686dc077",
+    "source_branch": "is/progress-2026-09-19",
+    "source_dirty": true,
+    "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+    "sha256": {
+      "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+      "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+      "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+      "manifest_config": "a951924b92a1ae33cccb26134db9364a0299c9a915e4638ce99c049fd9380974"
+    },
+    "seed": null,
+    "randomness_control": "ไม่มีการสุ่ม",
+    "package_versions": {
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "imbalanced-learn": "0.14.2",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows 11",
+    "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี"
+  }
+}
