@@ -65,6 +65,7 @@
 | `14_fold_correct_pipeline.py` | **pipeline หลักที่แก้แล้ว** | `reports/fold_correct_2026-12-03/` | 3.6–3.8, 4.4–4.8 |
 | `15_split_order_corrected.py` | เปรียบเทียบลำดับ SMOTE | `reports/split_order_corrected_2026-12-03/` | 3.7.2, 4.11 |
 | `16_paired_bootstrap.py` | paired cluster bootstrap | `reports/paired_bootstrap_2026-12-03/` | 4.4.2 |
+| `17_top10_budget_baseline.py` | ผลตั้งต้นในงบตรวจ 10% (657 อันดับแรก) จากคะแนนเดิม | `reports/top10_baseline_2026-12-27/` | 4.7 |
 | `thesis_figures.py` | สร้างรูปประกอบเล่ม | `docs/thesis/figures/` | บทที่ 3–4 |
 | `_provenance.py` | บันทึก commit, hash, รุ่น package | ฝังในไฟล์ JSON ของผลลัพธ์ | ทุกหัวข้อ |
 

@@ -1,0 +1,60 @@
+{
+  "task": "สัปดาห์ที่ 1 — ตารางผลตั้งต้นในงบตรวจ 10% จากคะแนนเดิมของทั้งสี่โมเดล",
+  "source_document": "docs/advisor_feedback/2026-12-04_review_and_three_week_plan.pdf หน้า 3-5",
+  "split_used": "validation เท่านั้น (ชุด test ไม่ถูกเปิด)",
+  "rules": {
+    "rows": 6571,
+    "positives": 159,
+    "budget": "10% ปัดลง",
+    "K": 657,
+    "score_type": "probability_platt",
+    "score_type_reason": "Platt เป็นวิธีปรับเทียบหลักตามรายงาน 3 ธ.ค. 2569 และไม่เปลี่ยนลำดับของคะแนนดิบ",
+    "tie_break": "SHA-256 ของ \"20260729:source_row_id\" น้อยไปมาก ไม่ใช้ target",
+    "expected_random": 15.8976,
+    "targets": {
+      "ระหว่างทาง": 32,
+      "ท้าทาย": 40
+    }
+  },
+  "answer_week1": {
+    "best_condition": "Random Forest + SMOTE 1:1 + Platt",
+    "best_H": 27,
+    "best_times_random": 1.698,
+    "gap_to_40": 13,
+    "conditions_reaching_32": 0,
+    "conditions_reaching_40": 0,
+    "baseline_AP_matches_advisor": true,
+    "platt_rank_equals_raw_rank": true,
+    "tie_break_changed_any_selection": true
+  },
+  "outputs": [
+    "01_top657_by_model.csv",
+    "02_top657_selected_rows.csv",
+    "03_tie_check.csv"
+  ],
+  "script": "analysis/17_top10_budget_baseline.py",
+  "run_utc": "2026-12-27T11:52:39+00:00",
+  "dataset_instance": "S01-mini",
+  "source_commit": "255331294701da3937d4f3e43608ed37a606a711",
+  "source_branch": "is/progress-2026-09-19",
+  "source_dirty": true,
+  "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+  "sha256": {
+    "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+    "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+    "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+    "predictions_validation": "39f81732bc476a5d74e11e56cc012e31e3cc5a288c67ae73e2960e87e7aa0432"
+  },
+  "seed": 20260729,
+  "randomness_control": "ไม่มีการสุ่ม ลำดับคะแนนเท่ากันใช้แฮชที่กำหนดล่วงหน้า",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "platform": "Windows 11",
+  "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี"
+}

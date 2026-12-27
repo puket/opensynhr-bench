@@ -1,0 +1,9 @@
+﻿model,experiment,score_at_cutoff,rows_with_cutoff_score,of_which_inside_top_K,tie_break_used
+Decision Tree,no_smote,0.023973015924101365,184,35,True
+Decision Tree,smote,0.021370455617309103,2349,409,True
+Random Forest,no_smote,0.022356632567547906,1,1,False
+Random Forest,smote,0.020541103807327096,1,1,False
+HistGradientBoosting,no_smote,0.020468486770187626,6,5,True
+HistGradientBoosting,smote,0.02138902714109931,26,15,True
+XGBoost,no_smote,0.019866037060729373,2,2,False
+XGBoost,smote,0.020473619937017237,30,12,True
