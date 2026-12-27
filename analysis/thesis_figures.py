@@ -1,4 +1,6 @@
-"""สร้างรูปประกอบรายงานฉบับสมบูรณ์ (บทที่ 3 และ 4) จากไฟล์หลักฐานที่มีอยู่แล้ว
+"""สร้างรูปประกอบรายงานฉบับสมบูรณ์ (บทที่ 2, 3 และ 4)
+
+บทที่ 2 เป็นภาพแนวคิดจากข้อมูลสมมติ บทที่ 3-4 สร้างจากไฟล์หลักฐานที่มีอยู่แล้ว
 
 ไม่ฝึกแบบจำลองใหม่ ไม่แตะชุด test อ่านเฉพาะไฟล์ผลลัพธ์ใน reports/ และ experiments/
 ทุกรูปบันทึกลง docs/thesis/figures/ ด้วยชื่อที่ขึ้นต้นด้วยเลขบทและเลขรูป เช่น fig3_1_...
@@ -73,6 +75,105 @@ def arrow(ax, x1, y1, x2, y2, color="#94a3b8", lw=1.6):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=13,
                                  color=color, lw=lw, shrinkA=2, shrinkB=2))
 
+
+print("สร้างรูปบทที่ 2 (ภาพแนวคิด ใช้ข้อมูลสมมติเพื่ออธิบาย ไม่ใช่ผลการทดลอง)")
+
+# =====================================================================
+# 2-1 แนวคิดของแบบจำลองตระกูลต้นไม้ 3 แบบ
+# =====================================================================
+def mini_tree(ax, cx, cy, s=1.0, fc="#dbeafe", ec="#2a78d6"):
+    """วาดต้นไม้ 3 ชั้นขนาดเล็ก (1 ราก 2 กิ่ง 4 ใบ) โดยมีจุดศูนย์กลางที่ราก"""
+    pts = [(cx, cy), (cx - 0.55 * s, cy - 0.55 * s), (cx + 0.55 * s, cy - 0.55 * s)]
+    leaves = [(cx - 0.8 * s, cy - 1.1 * s), (cx - 0.3 * s, cy - 1.1 * s),
+              (cx + 0.3 * s, cy - 1.1 * s), (cx + 0.8 * s, cy - 1.1 * s)]
+    for (x, y), kids in [(pts[0], pts[1:]), (pts[1], leaves[:2]), (pts[2], leaves[2:])]:
+        for kx, ky in kids:
+            ax.plot([x, kx], [y, ky], color=ec, lw=1.0, zorder=1)
+    for x, y in pts:
+        ax.add_patch(plt.Circle((x, y), 0.11 * s, facecolor=fc, edgecolor=ec, lw=1.1, zorder=2))
+    for x, y in leaves:
+        ax.add_patch(Rectangle((x - 0.09 * s, y - 0.09 * s), 0.18 * s, 0.18 * s,
+                               facecolor="white", edgecolor=ec, lw=1.0, zorder=2))
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4.4))
+for ax in axes:
+    ax.set_xlim(0, 6); ax.set_ylim(0, 6); ax.axis("off")
+
+ax = axes[0]
+ax.set_title("ก) Decision Tree\nต้นไม้ 1 ต้น", fontsize=10)
+mini_tree(ax, 3, 4.6, s=1.6)
+box(ax, 0.6, 0.35, 4.8, 1.85, "แบ่งข้อมูลทีละคำถาม\nเช่น อายุงาน ≤ 12 เดือน?\nค่าความเสี่ยง = สัดส่วนคลาสบวกในใบ", fs=8.2)
+
+ax = axes[1]
+ax.set_title("ข) Random Forest\nหลายต้นแบบขนาน แล้วเฉลี่ย", fontsize=10)
+for i, x in enumerate([1.1, 3.0, 4.9]):
+    mini_tree(ax, x, 5.1, s=0.75, fc="#dcfce7", ec="#1baf7a")
+    ax.text(x, 3.85, f"ต้นที่ {i + 1}" if i < 2 else "ต้นที่ B", ha="center", fontsize=7.8, color=MUTED)
+    arrow(ax, x, 3.65, 3.0, 2.25, color="#1baf7a")
+ax.text(2.05, 4.3, "…", fontsize=12, color=MUTED, ha="center")
+box(ax, 0.6, 0.35, 4.8, 1.85, "แต่ละต้นฝึกจากตัวอย่างสุ่มแบบใส่คืน\nและสุ่มคุณลักษณะทุกจุดแบ่ง\nผลลัพธ์ = ค่าเฉลี่ยของทุกต้น", fc="#f0fdf4", ec="#bbf7d0", fs=8.2)
+
+ax = axes[2]
+ax.set_title("ค) Gradient Boosting (HistGB, XGBoost)\nหลายต้นแบบต่อกัน แล้วรวมผล", fontsize=10)
+for i, x in enumerate([1.1, 3.0, 4.9]):
+    mini_tree(ax, x, 5.1, s=0.75, fc="#ffedd5", ec="#eb6834")
+    ax.text(x, 3.85, f"ต้นที่ {i + 1}" if i < 2 else "ต้นที่ M", ha="center", fontsize=7.8, color=MUTED)
+arrow(ax, 1.7, 4.75, 2.4, 4.75, color="#eb6834"); arrow(ax, 3.6, 4.75, 4.3, 4.75, color="#eb6834")
+ax.text(3.0, 3.25, "ต้นถัดไปเรียนจากส่วนที่ต้นก่อนหน้ายังทำนายผิด", ha="center", fontsize=7.8, color="#b45309")
+box(ax, 0.6, 0.35, 4.8, 1.85, "ต้นไม้ตื้นจำนวนมาก แต่ละต้นแก้ส่วนที่เหลือ\nคูณด้วยอัตราการเรียนรู้ (learning rate)\nผลลัพธ์ = ผลรวมของทุกต้น", fc="#fff7ed", ec="#fed7aa", fs=8.2)
+fig.suptitle("แนวคิดของแบบจำลองตระกูลต้นไม้ที่ใช้ในงานวิจัย", fontsize=11, fontweight="bold", y=1.02)
+save(fig, "fig2_1_tree_ensembles.png")
+
+# =====================================================================
+# 2-2 Average Precision เป็นผลรวมแบบขั้นบันได (ข้อมูลสมมติ 20 แถว)
+# =====================================================================
+toy = np.array([1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])  # เรียงจากคะแนนสูงไปต่ำ
+tp = np.cumsum(toy); k = np.arange(1, len(toy) + 1)
+prec, rec = tp / k, tp / toy.sum()
+ap = float(np.sum(np.diff(np.r_[0, rec]) * prec))
+prev = toy.mean()
+fig, ax = plt.subplots(figsize=(8.6, 4.4))
+r_prev = 0.0
+for r, p, y in zip(rec, prec, toy):
+    if y == 1:
+        ax.add_patch(Rectangle((r_prev, 0), r - r_prev, p, facecolor="#dbeafe", edgecolor=C_TRAIN, lw=1.0))
+        ax.text((r_prev + r) / 2, p + 0.03, f"P = {p:.2f}", ha="center", fontsize=8, color=C_TRAIN)
+        r_prev = r
+pos_i = toy == 1
+ax.step(np.r_[0, rec[pos_i]], np.r_[prec[pos_i][0], prec[pos_i]], where="pre", color=INK, lw=1.4,
+        label="Precision ณ จุดที่พบคลาสบวกแต่ละแถว")
+ax.axhline(prev, color=C_RAND, ls="--", lw=1.4, label=f"ตัวทำนายแบบสุ่ม = prevalence = {prev:.2f}")
+ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.12)
+ax.set_xlabel("Recall"); ax.set_ylabel("Precision")
+ax.legend(frameon=False, fontsize=8.4, loc="upper right")
+ax.text(0.02, 0.05, f"AP = ผลรวมพื้นที่สี่เหลี่ยม = {ap:.3f}\n(เท่ากับ {ap / prev:.1f} เท่าของ prevalence)",
+        fontsize=8.8, color=INK, va="bottom")
+ax.set_title("Average Precision คำนวณเป็นผลรวมแบบขั้นบันได (ตัวอย่างสมมติ 20 แถว คลาสบวก 4 แถว)", pad=8)
+save(fig, "fig2_2_average_precision.png")
+print(f"     toy AP = {ap:.4f}, prevalence = {prev:.2f}")
+
+# =====================================================================
+# 2-3 SMOTE สร้างแถวใหม่บนเส้นตรงระหว่างเพื่อนบ้าน (ข้อมูลสมมติ 2 มิติ)
+# =====================================================================
+rng = np.random.default_rng(SEED)
+neg = rng.normal([0.55, 0.5], [0.22, 0.2], size=(70, 2))
+pos = np.array([[0.18, 0.78], [0.28, 0.9], [0.36, 0.74], [0.12, 0.62], [0.42, 0.88]])
+xi, xn, lam = pos[2], pos[1], 0.4
+xnew = xi + lam * (xn - xi)
+fig, ax = plt.subplots(figsize=(7.4, 4.8))
+ax.scatter(neg[:, 0], neg[:, 1], s=16, color="#cbd5e1", label="คลาสลบ (ไม่ลาออก)")
+ax.scatter(pos[:, 0], pos[:, 1], s=46, color=C_SMOTE, label="คลาสบวกเดิม (ลาออก)", zorder=3)
+ax.plot([xi[0], xn[0]], [xi[1], xn[1]], color=C_VAL, lw=1.4, ls="--", zorder=2)
+ax.scatter(*xnew, s=90, marker="*", color=C_VAL, label="แถวที่ SMOTE สร้าง", zorder=4)
+ax.annotate("xᵢ", xi, xytext=(8, -12), textcoords="offset points", fontsize=9)
+ax.annotate("x_nn (เพื่อนบ้านใกล้สุด)", xn, xytext=(-130, 8), textcoords="offset points", fontsize=8.4)
+ax.annotate("x_new = xᵢ + λ(x_nn − xᵢ),  0 ≤ λ ≤ 1", xnew, xytext=(0.6, 1.0), textcoords="data",
+            fontsize=8.4, color="#b45309", arrowprops=dict(arrowstyle="-", color="#b45309", lw=0.8))
+ax.set_xlim(-0.05, 1.15); ax.set_ylim(-0.05, 1.08)
+ax.set_xlabel("คุณลักษณะที่ 1"); ax.set_ylabel("คุณลักษณะที่ 2")
+ax.legend(frameon=False, fontsize=8.2, loc="lower right")
+ax.set_title("หลักการของ SMOTE (ตัวอย่างสมมติ 2 มิติ)", pad=8)
+save(fig, "fig2_3_smote.png")
 
 print("สร้างรูปบทที่ 3")
 
