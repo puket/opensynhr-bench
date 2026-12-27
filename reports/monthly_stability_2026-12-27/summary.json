@@ -22,11 +22,11 @@
   "test_touched": false,
   "provenance": {
     "script": "analysis/21_monthly_stability.py",
-    "run_utc": "2026-12-27T14:06:06+00:00",
+    "run_utc": "2026-12-27T14:07:18+00:00",
     "dataset_instance": "S01-mini",
-    "source_commit": "0db1d5325c866c3f7d77131c1b653b77e9100cd9",
+    "source_commit": "ce55c2944e1a204ab570f24e57211eefeeea3b02",
     "source_branch": "is/progress-2026-09-19",
-    "source_dirty": true,
+    "source_dirty": false,
     "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
     "sha256": {
       "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
