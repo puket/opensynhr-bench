@@ -40,11 +40,11 @@
   "test_touched": false,
   "provenance": {
     "script": "analysis/20_class_policy_table_bootstrap.py",
-    "run_utc": "2026-12-27T13:56:41+00:00",
+    "run_utc": "2026-12-27T14:00:01+00:00",
     "dataset_instance": "S01-mini",
-    "source_commit": "5660393312d8bb3018f584343e3987fda9abfb79",
+    "source_commit": "e3928075f1d188985e06facb9a746af0c09d87db",
     "source_branch": "is/progress-2026-09-19",
-    "source_dirty": true,
+    "source_dirty": false,
     "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
     "sha256": {
       "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
