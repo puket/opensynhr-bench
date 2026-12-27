@@ -1,0 +1,3 @@
+﻿metric,A_top_by_H,B_top_by_AP,A_value_full,B_value_full,diff_A_minus_B_ci_low,diff_A_minus_B_ci_high,share_rounds_A_higher_pct
+AP,Random Forest ถ่วงน้ำหนักคลาส,Random Forest SMOTE,0.03509661,0.03522193,-0.00550005,0.00735188,48.05
+Precision ในงบ 10%,Random Forest ถ่วงน้ำหนักคลาส,Random Forest SMOTE,0.05175038,0.04109589,-0.00305344,0.02163833,90.3

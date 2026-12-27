@@ -1,0 +1,73 @@
+﻿model,class_policy,month,pooled_657_found_in_month,positives_in_month
+Decision Tree,สัดส่วนเดิม,2022-09,6,23
+Decision Tree,สัดส่วนเดิม,2022-10,3,23
+Decision Tree,สัดส่วนเดิม,2022-11,3,21
+Decision Tree,สัดส่วนเดิม,2022-12,1,32
+Decision Tree,สัดส่วนเดิม,2023-01,1,32
+Decision Tree,สัดส่วนเดิม,2023-02,4,28
+Decision Tree,ถ่วงน้ำหนักคลาส,2022-09,5,23
+Decision Tree,ถ่วงน้ำหนักคลาส,2022-10,3,23
+Decision Tree,ถ่วงน้ำหนักคลาส,2022-11,1,21
+Decision Tree,ถ่วงน้ำหนักคลาส,2022-12,4,32
+Decision Tree,ถ่วงน้ำหนักคลาส,2023-01,2,32
+Decision Tree,ถ่วงน้ำหนักคลาส,2023-02,0,28
+Decision Tree,SMOTE,2022-09,2,23
+Decision Tree,SMOTE,2022-10,1,23
+Decision Tree,SMOTE,2022-11,1,21
+Decision Tree,SMOTE,2022-12,3,32
+Decision Tree,SMOTE,2023-01,3,32
+Decision Tree,SMOTE,2023-02,2,28
+Random Forest,สัดส่วนเดิม,2022-09,7,23
+Random Forest,สัดส่วนเดิม,2022-10,5,23
+Random Forest,สัดส่วนเดิม,2022-11,3,21
+Random Forest,สัดส่วนเดิม,2022-12,5,32
+Random Forest,สัดส่วนเดิม,2023-01,3,32
+Random Forest,สัดส่วนเดิม,2023-02,1,28
+Random Forest,ถ่วงน้ำหนักคลาส,2022-09,7,23
+Random Forest,ถ่วงน้ำหนักคลาส,2022-10,6,23
+Random Forest,ถ่วงน้ำหนักคลาส,2022-11,6,21
+Random Forest,ถ่วงน้ำหนักคลาส,2022-12,9,32
+Random Forest,ถ่วงน้ำหนักคลาส,2023-01,4,32
+Random Forest,ถ่วงน้ำหนักคลาส,2023-02,2,28
+Random Forest,SMOTE,2022-09,7,23
+Random Forest,SMOTE,2022-10,4,23
+Random Forest,SMOTE,2022-11,6,21
+Random Forest,SMOTE,2022-12,5,32
+Random Forest,SMOTE,2023-01,4,32
+Random Forest,SMOTE,2023-02,1,28
+HistGradientBoosting,สัดส่วนเดิม,2022-09,4,23
+HistGradientBoosting,สัดส่วนเดิม,2022-10,3,23
+HistGradientBoosting,สัดส่วนเดิม,2022-11,2,21
+HistGradientBoosting,สัดส่วนเดิม,2022-12,3,32
+HistGradientBoosting,สัดส่วนเดิม,2023-01,4,32
+HistGradientBoosting,สัดส่วนเดิม,2023-02,2,28
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2022-09,6,23
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2022-10,4,23
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2022-11,4,21
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2022-12,4,32
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2023-01,4,32
+HistGradientBoosting,ถ่วงน้ำหนักคลาส,2023-02,3,28
+HistGradientBoosting,SMOTE,2022-09,6,23
+HistGradientBoosting,SMOTE,2022-10,3,23
+HistGradientBoosting,SMOTE,2022-11,4,21
+HistGradientBoosting,SMOTE,2022-12,4,32
+HistGradientBoosting,SMOTE,2023-01,4,32
+HistGradientBoosting,SMOTE,2023-02,3,28
+XGBoost,สัดส่วนเดิม,2022-09,6,23
+XGBoost,สัดส่วนเดิม,2022-10,3,23
+XGBoost,สัดส่วนเดิม,2022-11,3,21
+XGBoost,สัดส่วนเดิม,2022-12,4,32
+XGBoost,สัดส่วนเดิม,2023-01,4,32
+XGBoost,สัดส่วนเดิม,2023-02,2,28
+XGBoost,ถ่วงน้ำหนักคลาส,2022-09,5,23
+XGBoost,ถ่วงน้ำหนักคลาส,2022-10,4,23
+XGBoost,ถ่วงน้ำหนักคลาส,2022-11,4,21
+XGBoost,ถ่วงน้ำหนักคลาส,2022-12,4,32
+XGBoost,ถ่วงน้ำหนักคลาส,2023-01,5,32
+XGBoost,ถ่วงน้ำหนักคลาส,2023-02,3,28
+XGBoost,SMOTE,2022-09,6,23
+XGBoost,SMOTE,2022-10,1,23
+XGBoost,SMOTE,2022-11,4,21
+XGBoost,SMOTE,2022-12,5,32
+XGBoost,SMOTE,2023-01,3,32
+XGBoost,SMOTE,2023-02,4,28

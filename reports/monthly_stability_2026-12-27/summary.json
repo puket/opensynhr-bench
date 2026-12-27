@@ -1,0 +1,52 @@
+{
+  "addresses": "แผนสามสัปดาห์ของอาจารย์ 4 ธ.ค. 2569 หน้า 4 สัปดาห์ที่ 3 และกติกาหน้า 3",
+  "rules": {
+    "score_type": "probability_platt",
+    "budget": "Km = floor(0.10 x nm) ต่อเดือน",
+    "expected_random": "Km x Pm / nm",
+    "tie_break": "SHA-256 ของ 'seed:source_row_id'",
+    "months": [
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02"
+    ],
+    "budget_total": 654,
+    "reported_separately_from": "ผล 657 อันดับแรกที่เรียงรวมทั้งช่วง (สคริปต์ 20)"
+  },
+  "note_on_episodes": "ในแต่ละเดือน episode หนึ่งมีได้ไม่เกินหนึ่งแถว จำนวน episode ที่ครอบคลุม จึงต่างจากจำนวนที่พบเฉพาะเมื่อรวมข้ามเดือน",
+  "matches_script20_pooled_657": true,
+  "extension_feature": "ยังไม่ทำ (อาจารย์ระบุว่าทำเมื่องานหลักเสร็จและยังมีเวลา)",
+  "test_touched": false,
+  "provenance": {
+    "script": "analysis/21_monthly_stability.py",
+    "run_utc": "2026-12-27T14:06:06+00:00",
+    "dataset_instance": "S01-mini",
+    "source_commit": "0db1d5325c866c3f7d77131c1b653b77e9100cd9",
+    "source_branch": "is/progress-2026-09-19",
+    "source_dirty": true,
+    "dirty_check_scope": "analysis/, configs/, src/, pyproject.toml (ไม่รวม reports/ ซึ่งเป็นผลลัพธ์ของการรันครั้งนี้เอง)",
+    "sha256": {
+      "evaluation_config": "0708cee6b010b84ec275eecd2e2b6d0222e5d446f8ac1c78e06cb41b40183cc7",
+      "generation_manifest": "b3cd56b3d088ff5f6daa9a924059b405bb2fd7c3b6e64758d271866b96d87a42",
+      "feature_mart": "a848d1868f208520ae0467d5a6d60fc2c6678977e37a71cb72276f97a4b71a4e",
+      "predictions_validation": "8d402eca79cdaee232e0cc93ca05124ece54dd01b6a124c374c2c67ab6cda539",
+      "table_12_conditions": "f8114b77bdd2f96237de0073ebc19a71c575a86160a73366ea689617bdc2e38d",
+      "bootstrap_draws": "2c12483873858bb86ba93e7ee3614dea64150613426219a46c86c3896139722c"
+    },
+    "seed": 20260729,
+    "randomness_control": "ไม่มีการสุ่ม ใช้คะแนนที่บันทึกไว้",
+    "package_versions": {
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "imbalanced-learn": "0.14.2",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows 11",
+    "scope_note": "ยืนยันการรันซ้ำเฉพาะบนเครื่องและ environment เดียวกัน ยังไม่ได้ทดสอบข้ามเครื่องหรือข้ามเวอร์ชันของไลบรารี"
+  }
+}

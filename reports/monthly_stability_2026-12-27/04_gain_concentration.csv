@@ -1,0 +1,9 @@
+﻿model,comparison,monthly_found_original,monthly_found_method,monthly_gain_total,months_gain_positive,months_gain_zero,months_gain_negative,largest_gain_month,largest_gain_in_month,monthly_gain_without_largest_month,months_AP_higher,pooled_found_original,pooled_found_method,pooled_gain_rows,pooled_episodes_original,pooled_episodes_method,pooled_gain_episodes,episodes_with_more_hits,episodes_with_fewer_hits,largest_episode_gain,pooled_gain_without_largest_episode,pooled_largest_gain_month,pooled_largest_gain_in_month,pooled_months_gain_positive,pooled_gain_without_largest_month
+Decision Tree,ถ่วงน้ำหนักคลาส - สัดส่วนเดิม,18,17,-1,3,0,3,2022-12,3,-4,4,18,15,-3,14,11,-3,5,8,2,-5,2022-12,3,2,-6
+Decision Tree,SMOTE - สัดส่วนเดิม,18,12,-6,2,0,4,2022-12,2,-8,5,18,12,-6,14,10,-4,7,11,2,-8,2022-12,2,2,-8
+Random Forest,ถ่วงน้ำหนักคลาส - สัดส่วนเดิม,24,34,10,5,1,0,2022-12,4,6,5,24,34,10,18,23,5,9,2,2,8,2022-12,4,5,6
+Random Forest,SMOTE - สัดส่วนเดิม,24,26,2,2,1,3,2022-11,4,-2,4,24,27,3,18,20,2,10,8,2,1,2022-11,3,2,0
+HistGradientBoosting,ถ่วงน้ำหนักคลาส - สัดส่วนเดิม,18,25,7,5,1,0,2022-09,2,5,5,18,25,7,15,20,5,11,4,3,4,2022-09,2,5,5
+HistGradientBoosting,SMOTE - สัดส่วนเดิม,18,24,6,4,2,0,2022-09,2,4,5,18,24,6,15,21,6,16,8,2,4,2022-09,2,4,4
+XGBoost,ถ่วงน้ำหนักคลาส - สัดส่วนเดิม,22,24,2,3,2,1,2022-10,1,1,5,22,25,3,18,21,3,6,4,2,1,2022-10,1,4,2
+XGBoost,SMOTE - สัดส่วนเดิม,22,24,2,3,0,3,2022-11,2,0,4,22,23,1,18,20,2,9,7,2,-1,2023-02,2,3,-1

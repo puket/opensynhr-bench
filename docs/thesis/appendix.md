@@ -69,6 +69,7 @@
 | `18_fold_integrity_checks.py` | ตรวจแถวซ้ำระหว่าง fit กับ OOF และความพร้อมของ label ก่อนช่วงทำนาย | `reports/week1_checks_2026-12-27/` | 3 |
 | `19_class_policy_12_conditions.py` | ฝึก 4 โมเดล × 3 วิธีจัดการคลาส (น้ำหนักคำนวณราย fold) | `reports/class_policy_2026-12-27/` | 4 |
 | `20_class_policy_table_bootstrap.py` | ตาราง 12 เงื่อนไข งบ 10% และ paired bootstrap ตาม episode | `reports/class_policy_2026-12-27/` | 4 |
+| `21_monthly_stability.py` | งบรายเดือนตามหน้า 3 และการกระจุกตัวของผลเพิ่มรายเดือนและราย episode | `reports/monthly_stability_2026-12-27/` | 4 |
 | `thesis_figures.py` | สร้างรูปประกอบเล่ม | `docs/thesis/figures/` | บทที่ 3–4 |
 | `_provenance.py` | บันทึก commit, hash, รุ่น package | ฝังในไฟล์ JSON ของผลลัพธ์ | ทุกหัวข้อ |
 
